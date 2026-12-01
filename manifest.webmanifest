@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "Deskside™ — BNDR",
+  "short_name": "Deskside™",
+  "description": "A calm, offline-first workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#f6f4f1",
+  "theme_color": "#4f46e5",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "https://r2-uploader-production.up.railway.app/files/151a3b4b-a188-4930-8de2-b8fe15b8211b.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://r2-uploader-production.up.railway.app/files/151a3b4b-a188-4930-8de2-b8fe15b8211b.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://r2-uploader-production.up.railway.app/files/151a3b4b-a188-4930-8de2-b8fe15b8211b.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
