@@ -1,6 +1,6 @@
 # Deskside™ — BNDR
 
-A calm, offline-first workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.
+An offline-first Web App workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.
 
 Static Progressive Web App (PWA) unifying **Focus Queue** and **Note Sorter** in a single shell deployable directly from a public GitHub Pages repository root.
 
