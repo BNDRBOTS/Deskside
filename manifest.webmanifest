@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Deskside™ — BNDR",
   "short_name": "Deskside™",
-  "description": "A calm, offline-first workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.",
+  "description": "Local-first Focus Queue and Note Sorter PWA stored privately on your device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -12,7 +12,7 @@
   ],
   "orientation": "portrait-primary",
   "background_color": "#f6f4f1",
-  "theme_color": "#4f46e5",
+  "theme_color": "#3d8b6e",
   "categories": [
     "productivity",
     "utilities"
