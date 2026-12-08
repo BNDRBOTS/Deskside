@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Deskside™ — BNDR</title>
-<meta name="description" content="A calm, offline-first workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.">
+<meta name="description" content="Local-first Focus Queue and Note Sorter PWA stored privately on your device.">
 <meta name="robots" content="index, follow">
 <meta name="application-name" content="Deskside™">
 <meta name="theme-color" content="#f6f4f1" media="(prefers-color-scheme: light)">
@@ -16,11 +16,11 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deskside™ — BNDR">
 <meta property="og:title" content="Deskside™ — Local-First Focus Queue &amp; Note Sorter">
-<meta property="og:description" content="A calm, offline-first workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.">
+<meta property="og:description" content="Local-first Focus Queue and Note Sorter PWA stored privately on your device.">
 <meta property="og:image" content="https://r2-uploader-production.up.railway.app/files/151a3b4b-a188-4930-8de2-b8fe15b8211b.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Deskside™ — Local-First Focus Queue &amp; Note Sorter">
-<meta name="twitter:description" content="A calm, offline-first workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.">
+<meta name="twitter:description" content="Local-first Focus Queue and Note Sorter PWA stored privately on your device.">
 <meta name="twitter:image" content="https://r2-uploader-production.up.railway.app/files/151a3b4b-a188-4930-8de2-b8fe15b8211b.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="https://r2-uploader-production.up.railway.app/files/151a3b4b-a188-4930-8de2-b8fe15b8211b.png">
@@ -29,20 +29,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,800;1,900&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Deskside™","applicationCategory":"ProductivityApplication","operatingSystem":"Any","description":"A calm, offline-first workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"BNDR","email":"mailto:bndrlabs@gmail.com"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Deskside™","applicationCategory":"ProductivityApplication","operatingSystem":"Any","description":"Local-first Focus Queue and Note Sorter PWA stored privately on your device.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"BNDR","email":"mailto:bndrlabs@gmail.com"}}
 </script>
 <style>
-:root{--font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:ui-monospace,'SFMono-Regular',Menlo,Monaco,Consolas,monospace;--bg:#f6f4f1;--surface:#fff;--border:#e5e1db;--border-sub:#edeae6;--ctl:#8a847c;--text:#1c1917;--muted:#66605a;--dim:#736d66;--immediate:#b91c1c;--immediate-bg:rgba(185,28,28,.07);--next:#c2410c;--next-bg:rgba(194,65,12,.07);--ongoing:#4f46e5;--ongoing-bg:rgba(79,70,229,.08);--warn:#b45309;--warn-bg:rgba(180,83,9,.09);--danger:#b91c1c;--danger-bg:rgba(185,28,28,.08);--accent:#4f46e5;--accent-bg:rgba(79,70,229,.08);--accent-glow:rgba(79,70,229,.34);--on-accent:#fff;--ok:#15803d;--ok-bg:rgba(21,128,61,.08);--stripe-n:#d6d3d1;--stripe-l:#e7e5e4;--k0:#2563eb;--k1:#0f766e;--k2:#be123c;--k3:#b45309;--k4:#7c3aed;--k5:#15803d;--k6:#c2410c;--k7:#475569;--k8:#be185d;--k9:#0e7490;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0c0b;--surface:#191817;--border:#2d2b28;--border-sub:#222120;--ctl:#77716a;--text:#e7e3dc;--muted:#a8a29e;--dim:#948e86;--immediate:#f87171;--immediate-bg:rgba(248,113,113,.1);--next:#fb923c;--next-bg:rgba(251,146,60,.1);--ongoing:#818cf8;--ongoing-bg:rgba(129,140,248,.12);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.12);--danger:#f87171;--danger-bg:rgba(248,113,113,.1);--accent:#818cf8;--accent-bg:rgba(129,140,248,.12);--accent-glow:rgba(129,140,248,.4);--on-accent:#0d0c0b;--ok:#4ade80;--ok-bg:rgba(74,222,128,.12);--stripe-n:#3a3835;--stripe-l:#2d2b28;--k0:#60a5fa;--k1:#2dd4bf;--k2:#fb7185;--k3:#fbbf24;--k4:#a78bfa;--k5:#4ade80;--k6:#fb923c;--k7:#94a3b8;--k8:#f472b6;--k9:#22d3ee;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d0c0b;--surface:#191817;--border:#2d2b28;--border-sub:#222120;--ctl:#77716a;--text:#e7e3dc;--muted:#a8a29e;--dim:#948e86;--immediate:#f87171;--immediate-bg:rgba(248,113,113,.1);--next:#fb923c;--next-bg:rgba(251,146,60,.1);--ongoing:#818cf8;--ongoing-bg:rgba(129,140,248,.12);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.12);--danger:#f87171;--danger-bg:rgba(248,113,113,.1);--accent:#818cf8;--accent-bg:rgba(129,140,248,.12);--accent-glow:rgba(129,140,248,.4);--on-accent:#0d0c0b;--ok:#4ade80;--ok-bg:rgba(74,222,128,.12);--stripe-n:#3a3835;--stripe-l:#2d2b28;--k0:#60a5fa;--k1:#2dd4bf;--k2:#fb7185;--k3:#fbbf24;--k4:#a78bfa;--k5:#4ade80;--k6:#fb923c;--k7:#94a3b8;--k8:#f472b6;--k9:#22d3ee;color-scheme:dark}
+:root{--font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:ui-monospace,'SFMono-Regular',Menlo,Monaco,Consolas,monospace;--bg:#f6f4f1;--surface:#ffffff;--border:#e2ddd5;--border-sub:#ebe7e0;--ctl:#8c857c;--text:#18181b;--muted:#5c5852;--dim:#736f69;--ruler-min:rgba(24,24,27,.22);--ruler-maj:rgba(24,24,27,.48);--pill-on-bg:#ffffff;--pill-on-fg:#18181b;--immediate:#c45b63;--immediate-bg:rgba(196,91,99,.09);--next:#3d8b6e;--next-bg:rgba(61,139,110,.09);--ongoing:#836b99;--ongoing-bg:rgba(131,107,153,.09);--warn:#9a6b54;--warn-bg:rgba(154,107,84,.1);--danger:#b84a52;--danger-bg:rgba(184,74,82,.09);--accent:#3d8b6e;--accent-bg:rgba(61,139,110,.09);--accent-glow:rgba(61,139,110,.26);--on-accent:#fff;--ok:#3d8b6e;--ok-bg:rgba(61,139,110,.09);--stripe-n:#d4cec5;--stripe-l:#e5e0d8;--k0:#3d8b6e;--k1:#836b99;--k2:#c45b63;--k3:#5b8a7a;--k4:#9c6b86;--k5:#4f8567;--k6:#757068;--k7:#6e8878;--k8:#a86475;--k9:#6f648a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--surface:#141416;--border:#2c2c30;--border-sub:#202024;--ctl:#71717a;--text:#ffffff;--muted:#b4b4bc;--dim:#8e8e98;--ruler-min:rgba(255,255,255,.32);--ruler-maj:rgba(255,255,255,.68);--pill-on-bg:#ffffff;--pill-on-fg:#0a0a0a;--immediate:#e5858c;--immediate-bg:rgba(229,133,140,.13);--next:#6dc4a3;--next-bg:rgba(109,196,163,.13);--ongoing:#b49bc9;--ongoing-bg:rgba(180,155,201,.13);--warn:#cfa088;--warn-bg:rgba(207,160,136,.13);--danger:#e5858c;--danger-bg:rgba(229,133,140,.13);--accent:#6dc4a3;--accent-bg:rgba(109,196,163,.13);--accent-glow:rgba(109,196,163,.3);--on-accent:#0d0c0b;--ok:#6dc4a3;--ok-bg:rgba(109,196,163,.13);--stripe-n:#3a3733;--stripe-l:#2d2a27;--k0:#6dc4a3;--k1:#b49bc9;--k2:#e5858c;--k3:#84b8a6;--k4:#c996b2;--k5:#7cc49b;--k6:#9e978e;--k7:#93b5a0;--k8:#d490a2;--k9:#a598c4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--surface:#141416;--border:#2c2c30;--border-sub:#202024;--ctl:#71717a;--text:#ffffff;--muted:#b4b4bc;--dim:#8e8e98;--ruler-min:rgba(255,255,255,.32);--ruler-maj:rgba(255,255,255,.68);--pill-on-bg:#ffffff;--pill-on-fg:#0a0a0a;--immediate:#e5858c;--immediate-bg:rgba(229,133,140,.13);--next:#6dc4a3;--next-bg:rgba(109,196,163,.13);--ongoing:#b49bc9;--ongoing-bg:rgba(180,155,201,.13);--warn:#cfa088;--warn-bg:rgba(207,160,136,.13);--danger:#e5858c;--danger-bg:rgba(229,133,140,.13);--accent:#6dc4a3;--accent-bg:rgba(109,196,163,.13);--accent-glow:rgba(109,196,163,.3);--on-accent:#0d0c0b;--ok:#6dc4a3;--ok-bg:rgba(109,196,163,.13);--stripe-n:#3a3733;--stripe-l:#2d2a27;--k0:#6dc4a3;--k1:#b49bc9;--k2:#e5858c;--k3:#84b8a6;--k4:#c996b2;--k5:#7cc49b;--k6:#9e978e;--k7:#93b5a0;--k8:#d490a2;--k9:#a598c4;color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior-y:contain}
-body{margin:0;min-height:100%;font-family:var(--font);background:var(--bg);color:var(--text);padding-top:max(40px,env(safe-area-inset-top,0px));padding-bottom:max(96px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;touch-action:manipulation}
+html{height:100%;overflow-x:clip;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior-y:contain}
+body{margin:0;min-height:100%;overflow-x:clip;font-family:var(--font);background:var(--bg);color:var(--text);padding-top:max(40px,env(safe-area-inset-top,0px));padding-bottom:max(96px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;touch-action:manipulation}
 button,input,select,textarea,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 img{max-width:100%}
 [hidden]:not([hidden="until-found" i]){display:none!important}
-.wrap{max-width:640px;margin:0 auto}
+.wrap{max-width:680px;width:100%;min-width:0;margin:0 auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 h1{margin:0;font-size:20px;font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1.1}
@@ -50,6 +50,31 @@ h1{margin:0;font-size:20px;font-weight:900;font-style:italic;letter-spacing:-.04
 h2{margin:0;font-size:14px;font-weight:600}
 .sub{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .lbl{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+
+
+:root[data-accent="plum"]{--accent:#836b99;--accent-bg:rgba(131,107,153,.1);--accent-glow:rgba(131,107,153,.28);--ok:#836b99;--ok-bg:rgba(131,107,153,.1)}
+:root[data-accent="rose"]{--accent:#c45b63;--accent-bg:rgba(196,91,99,.1);--accent-glow:rgba(196,91,99,.28);--ok:#c45b63;--ok-bg:rgba(196,91,99,.1)}
+:root[data-accent="slate"]{--accent:#52525b;--accent-bg:rgba(82,82,91,.1);--accent-glow:rgba(82,82,91,.24);--ok:#52525b;--ok-bg:rgba(82,82,91,.1)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .brand-banner{filter:invert(1);opacity:.85}
+  :root:not([data-theme="light"])[data-accent="plum"]{--accent:#b49bc9;--accent-bg:rgba(180,155,201,.14);--accent-glow:rgba(180,155,201,.32);--ok:#b49bc9;--ok-bg:rgba(180,155,201,.14)}
+  :root:not([data-theme="light"])[data-accent="rose"]{--accent:#e5858c;--accent-bg:rgba(229,133,140,.14);--accent-glow:rgba(229,133,140,.32);--ok:#e5858c;--ok-bg:rgba(229,133,140,.14)}
+  :root:not([data-theme="light"])[data-accent="slate"]{--accent:#a1a1aa;--accent-bg:rgba(161,161,170,.14);--accent-glow:rgba(161,161,170,.28);--ok:#a1a1aa;--ok-bg:rgba(161,161,170,.14)}
+}
+:root[data-theme="dark"] .brand-banner{filter:invert(1);opacity:.85}
+:root[data-theme="dark"][data-accent="plum"]{--accent:#b49bc9;--accent-bg:rgba(180,155,201,.14);--accent-glow:rgba(180,155,201,.32);--ok:#b49bc9;--ok-bg:rgba(180,155,201,.14)}
+:root[data-theme="dark"][data-accent="rose"]{--accent:#e5858c;--accent-bg:rgba(229,133,140,.14);--accent-glow:rgba(229,133,140,.32);--ok:#e5858c;--ok-bg:rgba(229,133,140,.14)}
+:root[data-theme="dark"][data-accent="slate"]{--accent:#a1a1aa;--accent-bg:rgba(161,161,170,.14);--accent-glow:rgba(161,161,170,.28);--ok:#a1a1aa;--ok-bg:rgba(161,161,170,.14)}
+.modal-bg{position:fixed;inset:0;z-index:45;background:rgba(13,12,11,.48);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:min(420px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 20px 48px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:14px}
+.modal-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-h h2{font-size:15px;font-weight:700}
+.set-grp{display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--border-sub)}
+.set-lbl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.set-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sw{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;transition:border-color .12s,color .12s}
+.sw[aria-pressed="true"]{border-color:var(--accent);color:var(--text);background:var(--accent-bg)}
+.sw-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 
 /* header */
 .header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;margin-bottom:24px}
@@ -85,6 +110,37 @@ h2{margin:0;font-size:14px;font-weight:600}
 .lnk.accent:hover{opacity:.85}
 :is(button,input,textarea,select,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
+
+/* Studio Pomodoro Instrument Bar */
+.pomo{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;padding:11px 14px 18px;margin-bottom:14px;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color .18s,box-shadow .18s}
+.pomo.running{border-color:var(--accent);box-shadow:0 2px 12px var(--accent-glow)}
+.pomo-l,.pomo-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pomo-dot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background .2s,box-shadow .2s}
+.pomo.running .pomo-dot{background:var(--accent);box-shadow:0 0 0 4px var(--accent-bg);animation:pomoPulse 2.2s ease-in-out infinite}
+@keyframes pomoPulse{0%,100%{box-shadow:0 0 0 3px var(--accent-bg)}50%{box-shadow:0 0 0 6px var(--accent-bg)}}
+.pomo-time{font-size:20px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;color:var(--text)}
+.pomo-colon{opacity:.45;margin:0 1px}
+.pomo-modes{display:inline-flex;background:var(--border-sub);border-radius:999px;padding:2px;gap:2px}
+.pomo-m{background:none;border:0;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:background .12s,color .12s}
+.pomo-m[aria-pressed="true"]{background:var(--pill-on-bg);color:var(--pill-on-fg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.pomo-btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:7px;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:opacity .12s,transform .08s}
+.pomo-btn:hover{opacity:.9}
+.pomo-btn:active{transform:scale(.97)}
+.pomo-ico{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid var(--border);border-radius:7px;color:var(--muted);cursor:pointer;padding:0;transition:color .12s,border-color .12s,transform .08s}
+.pomo-ico:hover{color:var(--text);border-color:var(--ctl)}
+.pomo-ico:active{transform:scale(.95)}
+.pomo-ico[aria-pressed="true"]{color:var(--dim);opacity:.55}
+.pomo-vol{display:inline-flex;align-items:flex-end;gap:3px;height:22px;padding:0 2px}
+.pomo-vbar{width:4px;border:0;border-radius:2px;padding:0;background:var(--border);cursor:pointer;transition:background .12s,transform .1s}
+.pomo-vbar:hover{transform:scaleY(1.12)}
+.pomo-vbar.on{background:var(--accent)}
+.pomo-vbar[data-v="1"]{height:6px}.pomo-vbar[data-v="2"]{height:9px}.pomo-vbar[data-v="3"]{height:12px}.pomo-vbar[data-v="4"]{height:15px}.pomo-vbar[data-v="5"]{height:18px}
+.pomo-ruler{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--ruler-maj) 0 1px,transparent 1px 40px) left bottom/100% 10px no-repeat,repeating-linear-gradient(90deg,var(--ruler-min) 0 1px,transparent 1px 8px) left bottom/100% 5px no-repeat;pointer-events:none}
+.pomo-fill{position:absolute;left:0;bottom:0;height:2px;width:0%;background:var(--accent);transition:width .35s linear}
+.pomo-mini{display:inline-flex;align-items:center;gap:6px;background:var(--accent-bg);color:var(--accent);border:1px solid transparent;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .12s}
+.pomo-mini:hover{border-color:var(--accent)}
+.pomo-mini-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
 /* Focus Queue */
 .task-list{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
 .task-item{position:relative;display:flex;align-items:flex-start;gap:12px;padding:13px 14px 13px 18px;background:var(--surface);border-radius:10px;border:1px solid var(--border);overflow:hidden;transition:opacity .2s ease,transform .2s ease,box-shadow .16s ease,border-color .16s ease}
@@ -105,7 +161,7 @@ h2{margin:0;font-size:14px;font-weight:600}
 .chk:hover:not(:checked){border-color:var(--accent);background:var(--accent-bg)}
 
 .task-body{flex:1;min-width:0}
-.task-text{margin:0;font-size:15px;word-break:break-word;line-height:1.45;white-space:pre-wrap}
+.task-text{margin:0;font-size:15px;word-break:break-word;overflow-wrap:anywhere;line-height:1.45;white-space:pre-wrap}
 .task-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
 
 .pri{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:none;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;line-height:1.5;cursor:pointer;transition:border-color .12s,transform .08s}
@@ -216,7 +272,7 @@ h2{margin:0;font-size:14px;font-weight:600}
 .prev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .prev-top-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .prev-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-sub)}
-.raw-box{margin:10px 0 4px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-family:var(--mono);font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;color:var(--muted)}
+.raw-box{margin:10px 0 4px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-family:var(--mono);font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-height:240px;overflow:auto;color:var(--muted)}
 
 .file-as{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .file-as .lbl{margin:0 4px 0 0}
@@ -249,9 +305,9 @@ textarea.txt{resize:vertical;line-height:1.45}
 .note:hover{box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .note.highlighted{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg)}
 .note-lines{display:flex;flex-direction:column;gap:2px}
-.note-line{margin:0;white-space:pre-wrap;word-break:break-word}
+.note-line{margin:0;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
 .note-bullet-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.note-bullet-txt{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word}
+.note-bullet-txt{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
 .line-q-btn{flex-shrink:0;background:none;border:1px solid var(--border-sub);border-radius:6px;padding:1px 7px;font-size:11px;color:var(--dim);cursor:pointer;line-height:1.5;transition:color .12s,border-color .12s}
 .line-q-btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-bg)}
 .fold-btn{display:inline-block;margin-top:6px;background:none;border:0;padding:2px 0;font-size:12px;font-weight:500;color:var(--accent);cursor:pointer;text-decoration:underline}
@@ -286,8 +342,6 @@ textarea.txt{resize:vertical;line-height:1.45}
 .brand-foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--border-sub);display:flex;flex-direction:column;gap:10px}
 .brand-foot-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;width:100%}
 .brand-banner{height:20px;width:auto;object-fit:contain;opacity:.78;display:block}
-.brand-note{font-size:11px;color:var(--dim);letter-spacing:.02em}
-.brand-desc{margin:0;font-size:12px;line-height:1.5;color:var(--dim);max-width:580px}
 .foot-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .foot-lnk{font-size:12px;color:var(--dim);background:none;border:0;padding:6px 8px;border-radius:6px;cursor:pointer;text-decoration:none;transition:color .12s,background .12s}
 .foot-lnk:hover{color:var(--text);background:var(--accent-bg)}
@@ -303,7 +357,7 @@ textarea.txt{resize:vertical;line-height:1.45}
 .tour-layer{position:fixed;inset:0;z-index:50;pointer-events:none}
 .tour-spot{position:fixed;border-radius:12px;pointer-events:none;box-shadow:0 0 0 9999px rgba(13,12,11,.46),0 0 0 2px var(--accent),0 0 26px var(--accent-glow);transition:top .34s cubic-bezier(.22,1,.36,1),left .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1),height .34s cubic-bezier(.22,1,.36,1);animation:tourPulse 2.4s ease-in-out infinite}
 @keyframes tourPulse{0%,100%{box-shadow:0 0 0 9999px rgba(13,12,11,.46),0 0 0 2px var(--accent),0 0 22px var(--accent-glow)}50%{box-shadow:0 0 0 9999px rgba(13,12,11,.46),0 0 0 3px var(--accent),0 0 34px var(--accent-glow)}}
-.tour-card{position:fixed;pointer-events:auto;width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:15px 16px;box-shadow:0 18px 40px rgba(0,0,0,.22),0 0 24px var(--accent-glow);transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:top .34s cubic-bezier(.22,1,.36,1),left .34s cubic-bezier(.22,1,.36,1),transform .22s ease,opacity .22s ease}
+.tour-card{position:fixed;pointer-events:auto;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:15px 16px;box-shadow:0 18px 40px rgba(0,0,0,.22),0 0 24px var(--accent-glow);transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:top .34s cubic-bezier(.22,1,.36,1),left .34s cubic-bezier(.22,1,.36,1),transform .22s ease,opacity .22s ease}
 .tour-card.step-flip{transform:perspective(900px) rotateX(6deg) rotateY(-4deg) scale(.97)}
 .tour-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .tour-step{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
@@ -317,7 +371,19 @@ textarea.txt{resize:vertical;line-height:1.45}
 
 @media (hover:none) and (pointer:coarse){
   .add-inp,.p-sel,.clarify-inp,.capture textarea,.txt,.edit{font-size:16px}
-  .vt-b,.ghost,.btn.sm,.chip,.pri,.pill,.foot-lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .vt-b,.ghost,.btn.sm,.chip,.pri,.pill,.foot-lnk,.pomo-btn,.pomo-ico{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .pomo-vol{gap:5px;height:28px}
+  .pomo-vbar{width:6px}
+}
+@media (max-width:480px){
+  body{padding-top:max(20px,env(safe-area-inset-top,0px))}
+  .header{gap:10px;margin-bottom:18px}
+  .header-l,.header-r{width:100%;justify-content:space-between;min-width:0}
+  .pomo{gap:10px;padding:12px 12px 18px}
+  .pomo-l,.pomo-r{width:100%;justify-content:space-between;min-width:0}
+  .clarify-inp-row{flex-wrap:wrap}
+  .brand-foot-row{gap:10px}
+  .foot-actions{width:100%;justify-content:space-between}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -336,6 +402,7 @@ textarea.txt{resize:vertical;line-height:1.45}
     </div>
     <div class="header-r">
       <span class="sync" id="syncStatus" aria-live="polite">Saved locally</span>
+      <button class="pomo-mini" id="pomoMini" type="button" data-act="pomo-jump" hidden aria-label="Active focus timer"><span class="pomo-mini-dot"></span><span id="pomoMiniTime">25:00</span></button>
       <button class="ghost" id="installBtn" type="button" hidden>Install</button>
       <div class="vt" id="viewSwitch" role="group" aria-label="Workspace view">
         <button class="vt-b" id="tabQueue" type="button" data-act="view" data-v="queue" aria-pressed="true">Queue</button>
@@ -346,11 +413,36 @@ textarea.txt{resize:vertical;line-height:1.45}
         <button class="vt-b" id="btn5" type="button" data-act="lim" data-n="5" aria-pressed="false">5</button>
       </div>
       <button class="ghost" id="catsBtn" type="button" data-act="panel" aria-expanded="false" aria-controls="panel" hidden>Categories</button>
+      <button class="pomo-ico" id="settingsBtn" type="button" data-act="settings-open" aria-label="Settings" title="Settings"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </header>
 
   <!-- FOCUS QUEUE VIEW -->
   <div id="queueView">
+    <section class="pomo" id="pomoBar" aria-label="Focus timer">
+      <div class="pomo-l">
+        <span class="pomo-dot" aria-hidden="true"></span>
+        <span class="pomo-time" id="pomoTime" aria-live="off">25<span class="pomo-colon">:</span>00</span>
+        <div class="pomo-modes" role="group" aria-label="Timer mode">
+          <button class="pomo-m" id="pomoFocusBtn" type="button" data-act="pomo-mode" data-m="focus" aria-pressed="true">Focus 25m</button>
+          <button class="pomo-m" id="pomoBreakBtn" type="button" data-act="pomo-mode" data-m="break" aria-pressed="false">Break 5m</button>
+        </div>
+      </div>
+      <div class="pomo-r">
+        <button class="pomo-btn" id="pomoToggleBtn" type="button" data-act="pomo-toggle">Start</button>
+        <button class="pomo-ico" id="pomoResetBtn" type="button" data-act="pomo-reset" aria-label="Reset timer" title="Reset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        <button class="pomo-ico" id="pomoMuteBtn" type="button" data-act="pomo-mute" aria-pressed="false" aria-label="Toggle chime sound" title="Chime sound"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+        <div class="pomo-vol" id="pomoVol" role="group" aria-label="Chime volume">
+          <button class="pomo-vbar on" type="button" data-act="pomo-vol" data-v="1" aria-label="Volume 20%"></button>
+          <button class="pomo-vbar on" type="button" data-act="pomo-vol" data-v="2" aria-label="Volume 40%"></button>
+          <button class="pomo-vbar on" type="button" data-act="pomo-vol" data-v="3" aria-label="Volume 60%"></button>
+          <button class="pomo-vbar" type="button" data-act="pomo-vol" data-v="4" aria-label="Volume 80%"></button>
+          <button class="pomo-vbar" type="button" data-act="pomo-vol" data-v="5" aria-label="Volume 100%"></button>
+        </div>
+      </div>
+      <div class="pomo-ruler" aria-hidden="true"><div class="pomo-fill" id="pomoFill"></div></div>
+    </section>
+
     <div class="task-list" id="taskList"></div>
 
     <div class="add-row" id="addRow">
@@ -412,19 +504,51 @@ textarea.txt{resize:vertical;line-height:1.45}
 
   <footer class="brand-foot">
     <div class="brand-foot-row">
-      <img class="brand-banner" id="brandBanner" src="https://r2-uploader-production.up.railway.app/files/6a9dd45e-e7a0-4396-a084-5f11b737e92e.png" alt="BNDR">
-      <span class="brand-note" id="footerNote">Immediate · Next · Ongoing · Later</span>
+      <a href="https://bndrllc.com" target="_blank" rel="noopener noreferrer" aria-label="Visit BNDR LLC" style="display:inline-flex;align-items:center;text-decoration:none"><img class="brand-banner" id="brandBanner" src="https://r2-uploader-production.up.railway.app/files/6a9dd45e-e7a0-4396-a084-5f11b737e92e.png" alt="BNDR"></a>
       <div class="foot-actions">
+        <button class="foot-lnk" id="footSettingsBtn" type="button" data-act="settings-open">Settings</button>
         <button class="foot-lnk" id="guideBtn" type="button" data-act="tour-start">Guide</button>
         <a class="foot-lnk" id="contactDevBtn" href="mailto:bndrlabs@gmail.com?subject=Deskside%20Feedback">Contact developer</a>
         <button class="coll-clear" id="clearAllQueueBtn" type="button" data-act="q-clear-all" hidden>Clear all</button>
       </div>
     </div>
-    <p class="brand-desc">A calm, offline-first workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.</p>
   </footer>
 </div>
 
 <div class="snack" id="snackBar" role="status" aria-live="polite" hidden></div>
+<div class="modal-bg" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal">
+    <div class="modal-h">
+      <h2 id="settingsTitle">Settings</h2>
+      <button class="lnk" type="button" data-act="settings-close" aria-label="Close settings">Close</button>
+    </div>
+    <div class="set-grp">
+      <span class="set-lbl">Appearance</span>
+      <div class="set-row" id="themeRow" role="group" aria-label="Theme mode">
+        <button class="sw" type="button" data-act="set-theme" data-v="light" aria-pressed="false">Light (Papyrus)</button>
+        <button class="sw" type="button" data-act="set-theme" data-v="dark" aria-pressed="false">Dark</button>
+        <button class="sw" type="button" data-act="set-theme" data-v="system" aria-pressed="true">System</button>
+      </div>
+    </div>
+    <div class="set-grp">
+      <span class="set-lbl">Accent color</span>
+      <div class="set-row" id="accentRow" role="group" aria-label="Accent color">
+        <button class="sw" type="button" data-act="set-accent" data-v="sage" aria-pressed="true"><span class="sw-dot" style="background:#3d8b6e"></span>Sage</button>
+        <button class="sw" type="button" data-act="set-accent" data-v="plum" aria-pressed="false"><span class="sw-dot" style="background:#836b99"></span>Plum</button>
+        <button class="sw" type="button" data-act="set-accent" data-v="rose" aria-pressed="false"><span class="sw-dot" style="background:#c45b63"></span>Rose</button>
+        <button class="sw" type="button" data-act="set-accent" data-v="slate" aria-pressed="false"><span class="sw-dot" style="background:#52525b"></span>Slate</button>
+      </div>
+    </div>
+    <div class="set-grp">
+      <span class="set-lbl">Data export</span>
+      <div class="set-row">
+        <button class="btn sm" type="button" data-act="download-html">Download HTML</button>
+        <button class="btn sm" type="button" data-act="download-json">Download JSON</button>
+        <button class="btn sm" type="button" data-act="backup">Copy JSON</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="tour-layer" id="tourLayer" hidden>
   <div class="tour-spot" id="tourSpot"></div>
   <div class="tour-card" id="tourCard" role="dialog" aria-modal="false" aria-labelledby="tourTitle"></div>
@@ -1407,7 +1531,7 @@ function createBndrCoreEngine() {
   var db = null, usingFallback = false;
 
   var state = {
-    meta: { key: 'app', v: 1, lim: 3, bOpen: false, dOpen: false, cap: E.HARD_CAP, split: true, activeView: 'queue', migrated: false, tourDone: false },
+    meta: { key: 'app', v: 1, lim: 3, bOpen: false, dOpen: false, cap: E.HARD_CAP, split: true, activeView: 'queue', migrated: false, tourDone: false, pomoVol: 3, pomoMuted: false, theme: 'system', accent: 'sage' },
     tasks: [],
     cats: [],
     notes: new Map(),
@@ -1426,7 +1550,8 @@ function createBndrCoreEngine() {
     backupText: '', restore: false, restoreArm: false, restoreText: '',
     focus: null, pending: false, highlightNoteId: null, expandedIds: new Set(),
     undoAct: null, snackT: null, snackAction: null,
-    tourStep: -1
+    tourStep: -1,
+    settingsOpen: false
   };
 
   function $(id) { return document.getElementById(id); }
@@ -1812,6 +1937,7 @@ function createBndrCoreEngine() {
     ui.undoAct = undo || null;
     ui.snackAction = extraAction || null;
     var el = $('snackBar');
+    if (ui.settingsOpen && e.target && e.target.id === 'settingsModal') { ui.settingsOpen = false; renderSettingsModal(); return; }
     if (!el) return;
     el.hidden = false;
     el.innerHTML = '<div class="snack-in"><span class="snack-t"></span>' +
@@ -2150,7 +2276,7 @@ function createBndrCoreEngine() {
     if (state.cats.length >= state.meta.cap) {
       var moved = recalculateAllAtCap();
       persistAll(['notes']); renderAll(true);
-      showSnack('10/10 cap active — placed ' + moved + ' note(s) with 100% retention.');
+      showSnack('10/10 cap active. Placed ' + moved + ' note(s) with 100% retention.');
       return;
     }
     var inp = $('sg_' + id), name = cleanName(inp ? inp.value : '');
@@ -2306,7 +2432,7 @@ function createBndrCoreEngine() {
       var fname = 'deskside-backup-' + payload.exportedAt.slice(0, 10) + '.json';
       if (!triggerDownload(fname, json, 'application/json;charset=utf-8')) {
         ui.backupText = json; renderPanel();
-        showSnack('Backup ready below — select all to copy.');
+        showSnack('Backup ready below. Select all to copy.');
       }
       return json;
     });
@@ -2327,7 +2453,7 @@ function createBndrCoreEngine() {
     return buildUnifiedPayload().then(function (payload) {
       var json = JSON.stringify(payload);
       var done = function () { showSnack('Backup copied to clipboard.'); };
-      var fail = function () { ui.backupText = json; renderPanel(); showSnack('Backup ready below — select all to copy.'); };
+      var fail = function () { ui.backupText = json; renderPanel(); showSnack('Backup ready below. Select all to copy.'); };
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(done, fail);
         else fail();
@@ -2376,13 +2502,190 @@ function createBndrCoreEngine() {
     });
   }
 
+
+
+  /* ================= Global Theme, Accent & Settings Modal ================= */
+  function applyThemeAndAccent() {
+    var root = document.documentElement;
+    if (!root) return;
+    var th = state.meta.theme || 'system';
+    if (th === 'light' || th === 'dark') root.setAttribute('data-theme', th);
+    else root.removeAttribute('data-theme');
+    var ac = state.meta.accent || 'sage';
+    if (ac === 'sage') root.removeAttribute('data-accent');
+    else root.setAttribute('data-accent', ac);
+  }
+
+  function renderSettingsModal() {
+    var modal = $('settingsModal');
+    if (!modal) return;
+    modal.hidden = !ui.settingsOpen;
+    if (!ui.settingsOpen) return;
+    var th = state.meta.theme || 'system', ac = state.meta.accent || 'sage';
+    var tr = $('themeRow'), ar = $('accentRow');
+    if (tr) Array.prototype.forEach.call(tr.querySelectorAll('[data-act="set-theme"]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === th)); });
+    if (ar) Array.prototype.forEach.call(ar.querySelectorAll('[data-act="set-accent"]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === ac)); });
+  }
+
+  function setTheme(v) {
+    state.meta.theme = (v === 'light' || v === 'dark') ? v : 'system';
+    applyThemeAndAccent();
+    persistAll(['meta']);
+    renderSettingsModal();
+  }
+
+  function setAccent(v) {
+    state.meta.accent = (v === 'plum' || v === 'rose' || v === 'slate') ? v : 'sage';
+    applyThemeAndAccent();
+    persistAll(['meta']);
+    renderSettingsModal();
+  }
+
+  /* ================= Studio Pomodoro Timer & Soft Web Audio Chime ================= */
+  var POMO_DUR = { focus: 25 * 60, break: 5 * 60 };
+  var pomo = { mode: 'focus', remaining: POMO_DUR.focus, running: false, endAt: 0, timerId: null };
+
+  function playSoftChime(volLevel) {
+    if (state.meta.pomoMuted) return;
+    var level = Math.max(0, Math.min(5, volLevel !== undefined ? volLevel : (state.meta.pomoVol || 3)));
+    if (level <= 0) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      var ctx = new AC();
+      var now = ctx.currentTime;
+      var peak = 0.03 + (level / 5) * 0.14;
+      // Soft two-note warm harmonic bell (C5 -> G5 gentle fifth with slow exponential decay)
+      [523.25, 783.99].forEach(function (freq, idx) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.22);
+        gain.gain.linearRampToValueAtTime(peak * (idx === 0 ? 1 : 0.75), now + idx * 0.22 + 0.035);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.22 + 1.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.22);
+        osc.stop(now + idx * 0.22 + 1.5);
+      });
+      setTimeout(function () { try { ctx.close(); } catch (e) {} }, 2000);
+    } catch (e) {}
+  }
+
+  function formatPomo(sec) {
+    var s = Math.max(0, Math.ceil(sec));
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPomo() {
+    var bar = $('pomoBar');
+    if (!bar) return;
+    bar.classList.toggle('running', pomo.running);
+    var txt = formatPomo(pomo.remaining);
+    var parts = txt.split(':');
+    var tEl = $('pomoTime');
+    if (tEl) tEl.innerHTML = parts[0] + '<span class="pomo-colon">:</span>' + parts[1];
+    var fBtn = $('pomoFocusBtn'), bBtn = $('pomoBreakBtn');
+    if (fBtn) fBtn.setAttribute('aria-pressed', String(pomo.mode === 'focus'));
+    if (bBtn) bBtn.setAttribute('aria-pressed', String(pomo.mode === 'break'));
+    var tog = $('pomoToggleBtn');
+    if (tog) tog.textContent = pomo.running ? 'Pause' : 'Start';
+    var muteBtn = $('pomoMuteBtn');
+    if (muteBtn) muteBtn.setAttribute('aria-pressed', String(!!state.meta.pomoMuted));
+    var vol = state.meta.pomoMuted ? 0 : (state.meta.pomoVol || 3);
+    var vWrap = $('pomoVol');
+    if (vWrap) {
+      Array.prototype.forEach.call(vWrap.querySelectorAll('.pomo-vbar'), function (b) {
+        b.classList.toggle('on', +b.dataset.v <= vol);
+      });
+    }
+    var total = POMO_DUR[pomo.mode] || POMO_DUR.focus;
+    var pct = Math.max(0, Math.min(100, ((total - pomo.remaining) / total) * 100));
+    var fill = $('pomoFill');
+    if (fill) fill.style.width = pct.toFixed(2) + '%';
+    var mini = $('pomoMini'), miniT = $('pomoMiniTime');
+    if (mini && miniT) {
+      mini.hidden = !(pomo.running && state.meta.activeView === 'notes');
+      miniT.textContent = txt;
+    }
+  }
+
+  function stopPomoTick() {
+    if (pomo.timerId) { clearInterval(pomo.timerId); pomo.timerId = null; }
+  }
+
+  function finishPomoSession() {
+    stopPomoTick();
+    pomo.running = false;
+    playSoftChime();
+    var wasFocus = pomo.mode === 'focus';
+    pomo.mode = wasFocus ? 'break' : 'focus';
+    pomo.remaining = POMO_DUR[pomo.mode];
+    renderPomo();
+    showSnack(wasFocus ? 'Focus session complete. 5m break ready.' : 'Break complete. 25m focus session ready.');
+  }
+
+  function togglePomo() {
+    if (pomo.running) {
+      pomo.remaining = Math.max(0, (pomo.endAt - Date.now()) / 1000);
+      pomo.running = false;
+      stopPomoTick();
+    } else {
+      if (pomo.remaining <= 0) pomo.remaining = POMO_DUR[pomo.mode];
+      pomo.running = true;
+      pomo.endAt = Date.now() + pomo.remaining * 1000;
+      stopPomoTick();
+      pomo.timerId = setInterval(function () {
+        pomo.remaining = Math.max(0, (pomo.endAt - Date.now()) / 1000);
+        if (pomo.remaining <= 0) finishPomoSession();
+        else renderPomo();
+      }, 250);
+    }
+    renderPomo();
+  }
+
+  function resetPomo() {
+    stopPomoTick();
+    pomo.running = false;
+    pomo.remaining = POMO_DUR[pomo.mode];
+    renderPomo();
+  }
+
+  function setPomoMode(mode) {
+    var m = mode === 'break' ? 'break' : 'focus';
+    stopPomoTick();
+    pomo.running = false;
+    pomo.mode = m;
+    pomo.remaining = POMO_DUR[m];
+    renderPomo();
+  }
+
+  function setPomoVol(v) {
+    var level = Math.max(1, Math.min(5, +v || 3));
+    state.meta.pomoVol = level;
+    state.meta.pomoMuted = false;
+    persistAll(['meta']);
+    renderPomo();
+    playSoftChime(level);
+  }
+
+  function togglePomoMute() {
+    state.meta.pomoMuted = !state.meta.pomoMuted;
+    persistAll(['meta']);
+    renderPomo();
+    if (!state.meta.pomoMuted) playSoftChime();
+  }
+
   /* ================= Glowing Interactive 3D Step-by-Step Guide ================= */
   var TOUR_STEPS = [
     { view: 'queue', sel: '#viewSwitch', title: 'Welcome to Deskside™', body: 'Switch seamlessly between Queue for your active priorities and Notes for organizing mixed text, links, and files. Everything stays stored locally on your device.' },
+    { view: 'queue', sel: '#pomoBar', title: 'Calm Focus Timer', body: 'Start a 25-minute focus block or 5-minute break right above your tasks. Tap the 5-bar volume meter or bell to tune the soft harmonic chime.' },
     { view: 'queue', sel: '#addRow', title: 'Capture & Auto-Rank Tasks', body: 'Type or paste an action and press Enter. Deskside™ weighs domain stakes, timing cues, and your own adjustments to place it in Immediate, Next, Ongoing, or Later.' },
     { view: 'queue', sel: '#qLimGroup', title: '3 or 5 Active Priorities', body: 'Toggle how many tasks stay front and center. Additional tasks fold neatly under Buried, and checked-off tasks move to Completed.' },
     { view: 'queue', sel: '#taskList', title: 'Teach Priority & Route to Notes', body: 'Tap any task’s tier pill to adjust its tier, toggle Urgent or Important (training your local ranking model), edit wording, or send it to Notes via → Notes.' },
-    { view: 'notes', sel: '#captureBox', title: 'Paste or Upload Files as Notes', body: 'Paste Markdown, JSON, CSV/TSV, tables, or transcripts—or click Upload file (or drag and drop) to bring files straight into Note Sorter.' },
+    { view: 'notes', sel: '#captureBox', title: 'Paste or Upload Files as Notes', body: 'Paste Markdown, JSON, CSV/TSV, tables, or transcripts, or click Upload file (or drag and drop) to bring files straight into Note Sorter.' },
     { view: 'notes', sel: '#fileBtn', title: 'Preview, Merge & Send to Queue', body: 'Click Preview & sort to inspect clean normalized notes, merge sections, approve new categories (up to 10), or send any note or bullet line directly to Queue via → Queue.' },
     { view: 'notes', sel: '#catsBtn', title: 'Categories, Snapshots & Backups', body: 'Open Categories to tune keywords, re-sort notes, download a complete visual HTML snapshot or JSON backup, or restore saved backups anytime.' }
   ];
@@ -2407,10 +2710,10 @@ function createBndrCoreEngine() {
     spot.style.height = sH + 'px';
 
     var cardW = Math.min(340, vw - 32);
-    var cardH = 205;
+    var cardH = Math.min(vh - 32, (card.offsetHeight && card.offsetHeight > 80) ? card.offsetHeight : 210);
     var cLeft = Math.max(16, Math.min(vw - cardW - 16, sLeft + (sW - cardW) / 2));
     var spaceBelow = vh - (sTop + sH) - 20;
-    var cTop = spaceBelow >= cardH ? (sTop + sH + 14) : Math.max(16, sTop - cardH - 14);
+    var cTop = spaceBelow >= cardH ? (sTop + sH + 14) : Math.max(16, Math.min(vh - cardH - 16, sTop - cardH - 14));
     card.style.left = cLeft + 'px';
     card.style.top = cTop + 'px';
   }
@@ -2482,7 +2785,6 @@ function createBndrCoreEngine() {
     $('tabNotes').setAttribute('aria-pressed', String(!isQueue));
     $('qLimGroup').hidden = !isQueue;
     $('catsBtn').hidden = isQueue;
-    $('footerNote').textContent = isQueue ? 'Immediate · Next · Ongoing · Later' : 'Isomorphic normalization · 0–10 dynamic categories';
 
     var cab = $('clearAllQueueBtn');
     if (cab) {
@@ -2584,7 +2886,7 @@ function createBndrCoreEngine() {
         var cObj = item.c ? catById(item.c) : null, recalcObj = item.recalcCat ? catById(item.recalcCat) : null, newCatBlock = '';
         if (item.conf === 'none' && !item.c) {
           newCatBlock = atCap
-            ? '<p class="cap-note">10/10 category cap active — auto-fit places this in <strong>' + esc(recalcObj ? recalcObj.name : 'closest fit') + '</strong> with 100% retention.</p>'
+            ? '<p class="cap-note">10/10 category cap active. Auto-fit places this in <strong>' + esc(recalcObj ? recalcObj.name : 'closest fit') + '</strong> with 100% retention.</p>'
             : '<div class="new-row"><label class="opt"><input type="checkbox" data-f="pv-approve" data-idx="' + idx + '"' + (item.approveNew ? ' checked' : '') + '> Approve new category:</label>' +
               '<input class="txt" type="text" maxlength="40" data-f="pv-newname" data-idx="' + idx + '" value="' + esc(item.suggestedName) + '" aria-label="Suggested new category name"></div>';
         }
@@ -2715,7 +3017,10 @@ function createBndrCoreEngine() {
   function renderAll(force) {
     if (!force && typingElsewhere()) { ui.pending = true; return; }
     ui.pending = false;
+    applyThemeAndAccent();
     renderHeaderAndChrome();
+    renderPomo();
+    renderSettingsModal();
     if (state.meta.activeView === 'queue') renderQueueView(); else renderNotesView();
     if (ui.focus) { var f = document.querySelector(ui.focus); if (f) f.focus(); ui.focus = null; }
     if (ui.tourStep >= 0) positionTour();
@@ -2743,6 +3048,16 @@ function createBndrCoreEngine() {
       case 'tour-skip': closeTour(); break;
       case 'tour-next': nextTourStep(); break;
       case 'tour-prev': prevTourStep(); break;
+      case 'pomo-toggle': togglePomo(); break;
+      case 'pomo-reset': resetPomo(); break;
+      case 'pomo-mode': setPomoMode(el.dataset.m); break;
+      case 'pomo-vol': setPomoVol(el.dataset.v); break;
+      case 'pomo-mute': togglePomoMute(); break;
+      case 'pomo-jump': setView('queue'); break;
+      case 'settings-open': ui.settingsOpen = true; renderSettingsModal(); break;
+      case 'settings-close': ui.settingsOpen = false; renderSettingsModal(); break;
+      case 'set-theme': setTheme(el.dataset.v); break;
+      case 'set-accent': setAccent(el.dataset.v); break;
 
       case 'q-add': addTaskFromInput(); break;
       case 'q-del': deleteTask(id); break;
@@ -2876,6 +3191,7 @@ function createBndrCoreEngine() {
       if (e.key === 'ArrowRight') { nextTourStep(); return; }
       if (e.key === 'ArrowLeft') { prevTourStep(); return; }
     }
+    if (e.key === 'Escape' && ui.settingsOpen) { ui.settingsOpen = false; renderSettingsModal(); return; }
     if (e.key === 'Escape') {
       if (ui.menuId) { ui.menuId = null; renderQueueView(); }
       if (ui.clarifyId) { ui.clarifyId = null; renderQueueView(); }
@@ -2921,6 +3237,11 @@ function createBndrCoreEngine() {
 
   window.addEventListener('resize', function () { if (ui.tourStep >= 0) positionTour(); }, { passive: true });
   window.addEventListener('scroll', function () { if (ui.tourStep >= 0) positionTour(); }, { passive: true });
+
+  // Cross-browser pinch-zoom lock (iOS Safari + Android browsers + standalone PWA; preserves single-finger scroll)
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
   window.addEventListener('hashchange', function () { syncViewFromHash(); renderAll(true); });
   [$('brandMark'), $('brandBanner')].forEach(function (img) { if (img) img.addEventListener('error', function () { img.style.display = 'none'; }); });
 
@@ -2951,7 +3272,8 @@ function createBndrCoreEngine() {
     recalculateAllAtCap: recalculateAllAtCap, buildPreview: buildPreview, confirmPreview: confirmPreview,
     doUndo: doUndo, ingestUploadedFiles: ingestUploadedFiles,
     downloadJsonBackup: downloadJsonBackup, downloadHtmlSnapshot: downloadHtmlSnapshot,
-    startTour: startTour, nextTourStep: nextTourStep, prevTourStep: prevTourStep, closeTour: closeTour
+    startTour: startTour, nextTourStep: nextTourStep, prevTourStep: prevTourStep, closeTour: closeTour,
+    pomo: pomo, togglePomo: togglePomo, resetPomo: resetPomo, setPomoMode: setPomoMode, setPomoVol: setPomoVol, togglePomoMute: togglePomoMute, setTheme: setTheme, setAccent: setAccent
   };
 
   syncViewFromHash();

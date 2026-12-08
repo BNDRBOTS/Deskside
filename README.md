@@ -1,6 +1,6 @@
 # Deskside™ — BNDR
 
-An offline-first Web App workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.
+A calm, offline-first workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.
 
 Static Progressive Web App (PWA) unifying **Focus Queue** and **Note Sorter** in a single shell deployable directly from a public GitHub Pages repository root.
 
@@ -37,7 +37,8 @@ Static Progressive Web App (PWA) unifying **Focus Queue** and **Note Sorter** in
 - **Bidirectional Handoff:** `→ Queue` on previewed notes, saved notes, and individual bullet lines spawns scored tasks linked via `sourceNoteId` (**Source note** jump pill); `→ Notes` inside task menus and completed rows routes tasks straight into Note Sorter preview.
 - **Upload Files as Notes:** Click **Upload file** or drag and drop `.txt`, `.md`, `.json`, `.jsonl`, `.csv`, `.tsv`, `.log`, `.yaml`, `.xml`, or `.html` files directly into Note Sorter preview.
 - **Structured Data Downloads & Restore:** **Download HTML** exports a complete, self-contained visual snapshot of all active/completed tasks, categorized notes, keywords, and original dumps; **Download JSON** exports a lossless `bndr-unified` backup. **Restore…** accepts pasted JSON or uploaded `.json` files across `bndr-unified`, `bndr-note-sorter`, `note-sorter`, and `bndr-focus-queue` formats.
-- **Interactive 3D Guide & Contact:** Click **Guide** in the footer for a 7-step spotlight walkthrough across both views (with keyboard navigation and **Skip**). **Contact developer** opens a direct email to `bndrlabs@gmail.com`.
+- **Studio Pomodoro Timer:** Slim horizontal focus bar above the Queue with 25-minute Focus / 5-minute Break modes, etched micro-tick progress ruler, 5-bar stepped acoustic volume control, soft synthesized Web Audio harmonic chime, and a live header countdown pill when working in Notes.
+- **Interactive 3D Guide & Contact:** Click **Guide** in the footer for an 8-step spotlight walkthrough across both views (with keyboard navigation and **Skip**). **Contact developer** opens a direct email to `bndrlabs@gmail.com`.
 - **Mobile-First PWA Ergonomics:** Locked viewport scale with `touch-action: manipulation`, safe-area insets, `16px` touch input floor, and `44px` tap targets.
 
 ## Hosting on GitHub Pages
