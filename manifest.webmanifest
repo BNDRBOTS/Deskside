@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "Deskside™ — BNDR",
+  "name": "Deskside™ | BNDR",
   "short_name": "Deskside™",
   "description": "Local-first Focus Queue and Note Sorter PWA stored privately on your device.",
   "start_url": "./",
@@ -10,7 +10,6 @@
     "standalone",
     "minimal-ui"
   ],
-  "orientation": "portrait-primary",
   "background_color": "#f6f4f1",
   "theme_color": "#3d8b6e",
   "categories": [
@@ -20,19 +19,13 @@
   "icons": [
     {
       "src": "https://r2-uploader-production.up.railway.app/files/151a3b4b-a188-4930-8de2-b8fe15b8211b.png",
-      "sizes": "192x192",
+      "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "https://r2-uploader-production.up.railway.app/files/151a3b4b-a188-4930-8de2-b8fe15b8211b.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "https://r2-uploader-production.up.railway.app/files/151a3b4b-a188-4930-8de2-b8fe15b8211b.png",
-      "sizes": "512x512",
+      "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "maskable"
     }

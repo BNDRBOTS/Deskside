@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Deskside™ — BNDR</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deskside™ | BNDR</title>
 <meta name="description" content="Local-first Focus Queue and Note Sorter PWA stored privately on your device.">
 <meta name="robots" content="index, follow">
 <meta name="application-name" content="Deskside™">
@@ -14,12 +14,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Deskside™">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Deskside™ — BNDR">
-<meta property="og:title" content="Deskside™ — Local-First Focus Queue &amp; Note Sorter">
+<meta property="og:site_name" content="Deskside™ | BNDR">
+<meta property="og:title" content="Deskside™ | Local-First Focus Queue &amp; Note Sorter">
 <meta property="og:description" content="Local-first Focus Queue and Note Sorter PWA stored privately on your device.">
 <meta property="og:image" content="https://r2-uploader-production.up.railway.app/files/151a3b4b-a188-4930-8de2-b8fe15b8211b.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Deskside™ — Local-First Focus Queue &amp; Note Sorter">
+<meta name="twitter:title" content="Deskside™ | Local-First Focus Queue &amp; Note Sorter">
 <meta name="twitter:description" content="Local-first Focus Queue and Note Sorter PWA stored privately on your device.">
 <meta name="twitter:image" content="https://r2-uploader-production.up.railway.app/files/151a3b4b-a188-4930-8de2-b8fe15b8211b.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -38,11 +38,11 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{height:100%;overflow-x:clip;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior-y:contain}
-body{margin:0;min-height:100%;overflow-x:clip;font-family:var(--font);background:var(--bg);color:var(--text);padding-top:max(40px,env(safe-area-inset-top,0px));padding-bottom:max(96px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;touch-action:manipulation}
+body{margin:0;min-height:100dvh;overflow-x:clip;font-family:var(--font);background:var(--bg);color:var(--text);padding-top:max(28px,env(safe-area-inset-top,0px));padding-bottom:max(24px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;touch-action:manipulation}
 button,input,select,textarea,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 img{max-width:100%}
 [hidden]:not([hidden="until-found" i]){display:none!important}
-.wrap{max-width:680px;width:100%;min-width:0;margin:0 auto}
+.wrap{max-width:680px;width:100%;min-width:0;min-height:calc(100dvh - 52px);display:flex;flex-direction:column;margin:0 auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 h1{margin:0;font-size:20px;font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1.1}
@@ -115,6 +115,7 @@ h2{margin:0;font-size:14px;font-weight:600}
 .pomo{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;padding:11px 14px 18px;margin-bottom:14px;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color .18s,box-shadow .18s}
 .pomo.running{border-color:var(--accent);box-shadow:0 2px 12px var(--accent-glow)}
 .pomo-l,.pomo-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pomo-clock,.pomo-ctrls{display:inline-flex;align-items:center;gap:8px}
 .pomo-dot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background .2s,box-shadow .2s}
 .pomo.running .pomo-dot{background:var(--accent);box-shadow:0 0 0 4px var(--accent-bg);animation:pomoPulse 2.2s ease-in-out infinite}
 @keyframes pomoPulse{0%,100%{box-shadow:0 0 0 3px var(--accent-bg)}50%{box-shadow:0 0 0 6px var(--accent-bg)}}
@@ -130,11 +131,12 @@ h2{margin:0;font-size:14px;font-weight:600}
 .pomo-ico:hover{color:var(--text);border-color:var(--ctl)}
 .pomo-ico:active{transform:scale(.95)}
 .pomo-ico[aria-pressed="true"]{color:var(--dim);opacity:.55}
-.pomo-vol{display:inline-flex;align-items:flex-end;gap:3px;height:22px;padding:0 2px}
-.pomo-vbar{width:4px;border:0;border-radius:2px;padding:0;background:var(--border);cursor:pointer;transition:background .12s,transform .1s}
-.pomo-vbar:hover{transform:scaleY(1.12)}
-.pomo-vbar.on{background:var(--accent)}
-.pomo-vbar[data-v="1"]{height:6px}.pomo-vbar[data-v="2"]{height:9px}.pomo-vbar[data-v="3"]{height:12px}.pomo-vbar[data-v="4"]{height:15px}.pomo-vbar[data-v="5"]{height:18px}
+.pomo-vol{display:inline-flex;align-items:flex-end;gap:0;height:28px;padding:0}
+.pomo-vbar{position:relative;width:14px;height:28px;display:inline-flex;align-items:flex-end;justify-content:center;border:0;border-radius:4px;padding:0 0 4px;background:none;cursor:pointer}
+.pomo-vbar::after{content:'';width:4px;border-radius:2px;background:var(--border);transition:background .12s,transform .1s}
+.pomo-vbar:hover::after{transform:scaleY(1.12)}
+.pomo-vbar.on::after{background:var(--accent)}
+.pomo-vbar[data-v="1"]::after{height:6px}.pomo-vbar[data-v="2"]::after{height:9px}.pomo-vbar[data-v="3"]::after{height:12px}.pomo-vbar[data-v="4"]::after{height:15px}.pomo-vbar[data-v="5"]::after{height:18px}
 .pomo-ruler{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--ruler-maj) 0 1px,transparent 1px 40px) left bottom/100% 10px no-repeat,repeating-linear-gradient(90deg,var(--ruler-min) 0 1px,transparent 1px 8px) left bottom/100% 5px no-repeat;pointer-events:none}
 .pomo-fill{position:absolute;left:0;bottom:0;height:2px;width:0%;background:var(--accent);transition:width .35s linear}
 .pomo-mini{display:inline-flex;align-items:center;gap:6px;background:var(--accent-bg);color:var(--accent);border:1px solid transparent;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .12s}
@@ -257,7 +259,7 @@ h2{margin:0;font-size:14px;font-weight:600}
 .capture{background:var(--surface);border:1px solid var(--ctl);border-radius:12px;padding:12px 14px;margin-bottom:12px;transition:border-color .15s,box-shadow .15s}
 .capture:focus-within,.capture.drag-over{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
 .capture textarea{display:block;width:100%;min-height:96px;max-height:45vh;resize:vertical;border:0;background:none;padding:2px 0 6px;line-height:1.5}
-.capture textarea:focus-visible{outline:none}
+.capture textarea:focus-visible,.add-inp:focus-visible,.clarify-inp:focus-visible,.txt:focus-visible,.edit:focus-visible{outline:none}
 .capture textarea::placeholder{color:var(--dim)}
 .cap-row{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;margin-top:6px}
 .cap-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
@@ -339,7 +341,7 @@ textarea.txt{resize:vertical;line-height:1.45}
 .restore-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 
 /* footer */
-.brand-foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--border-sub);display:flex;flex-direction:column;gap:10px}
+.brand-foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--border-sub);display:flex;flex-direction:column;gap:10px}
 .brand-foot-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;width:100%}
 .brand-banner{height:20px;width:auto;object-fit:contain;opacity:.78;display:block}
 .foot-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
@@ -347,7 +349,7 @@ textarea.txt{resize:vertical;line-height:1.45}
 .foot-lnk:hover{color:var(--text);background:var(--accent-bg)}
 
 /* snack bar */
-.snack{position:fixed;z-index:30;display:flex;justify-content:center;pointer-events:none;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.snack{position:fixed;z-index:60;display:flex;justify-content:center;pointer-events:none;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
 .snack-in{pointer-events:auto;display:flex;align-items:center;gap:12px;width:100%;max-width:640px;background:var(--text);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .snack-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .snack button{background:none;border:0;color:inherit;font-weight:600;text-decoration:underline;padding:8px 12px;cursor:pointer;border-radius:6px;white-space:nowrap}
@@ -371,19 +373,35 @@ textarea.txt{resize:vertical;line-height:1.45}
 
 @media (hover:none) and (pointer:coarse){
   .add-inp,.p-sel,.clarify-inp,.capture textarea,.txt,.edit{font-size:16px}
-  .vt-b,.ghost,.btn.sm,.chip,.pri,.pill,.foot-lnk,.pomo-btn,.pomo-ico{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-  .pomo-vol{gap:5px;height:28px}
-  .pomo-vbar{width:6px}
+  .vt-b,.ghost,.btn.sm,.pomo-btn,.pomo-ico,.pomo-m,.foot-lnk,.line-q-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .pomo-ico{width:44px;height:44px}
+  .pomo-vol{gap:0;height:44px}
+  .pomo-vbar{width:24px;height:44px;padding:0 0 12px}
+  .pomo-vbar::after{width:5px}
 }
 @media (max-width:480px){
-  body{padding-top:max(20px,env(safe-area-inset-top,0px))}
-  .header{gap:10px;margin-bottom:18px}
-  .header-l,.header-r{width:100%;justify-content:space-between;min-width:0}
-  .pomo{gap:10px;padding:12px 12px 18px}
+  body{padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+  .wrap{min-height:calc(100dvh - 36px)}
+  .header{gap:10px;margin-bottom:16px}
+  .header-l{width:100%;justify-content:flex-start;gap:8px;min-width:0}
+  .header-r{width:100%;justify-content:space-between;gap:8px;min-width:0}
+  .sync{display:none}
+  .vt{padding:2px}
+  .vt-b{padding:5px 11px;font-size:13px}
+  .pomo{gap:10px;padding:12px 12px 19px}
   .pomo-l,.pomo-r{width:100%;justify-content:space-between;min-width:0}
+  .pomo-btn{padding:6px 16px;font-size:13px}
+  .add-row{padding:11px 12px;gap:8px}
+  .add-plus{display:none}
+  .add-inp{flex:1 1 100%;width:100%;padding:2px 0 4px}
+  .add-ctrls{width:100%;justify-content:space-between;margin-left:0;padding-top:8px;border-top:1px solid var(--border-sub)}
+  .p-sel{padding:6px 10px;font-size:13px}
+  .add-go{padding:7px 18px;font-size:13px}
   .clarify-inp-row{flex-wrap:wrap}
-  .brand-foot-row{gap:10px}
-  .foot-actions{width:100%;justify-content:space-between}
+  .brand-foot-row{justify-content:space-between;gap:8px 10px}
+  .brand-banner{height:16px}
+  .foot-actions{gap:2px}
+  .foot-lnk{padding:6px 6px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -417,21 +435,26 @@ textarea.txt{resize:vertical;line-height:1.45}
     </div>
   </header>
 
+  <main id="workspaceMain">
   <!-- FOCUS QUEUE VIEW -->
   <div id="queueView">
     <section class="pomo" id="pomoBar" aria-label="Focus timer">
       <div class="pomo-l">
-        <span class="pomo-dot" aria-hidden="true"></span>
-        <span class="pomo-time" id="pomoTime" aria-live="off">25<span class="pomo-colon">:</span>00</span>
+        <div class="pomo-clock">
+          <span class="pomo-dot" aria-hidden="true"></span>
+          <span class="pomo-time" id="pomoTime" aria-live="off">25<span class="pomo-colon">:</span>00</span>
+        </div>
         <div class="pomo-modes" role="group" aria-label="Timer mode">
           <button class="pomo-m" id="pomoFocusBtn" type="button" data-act="pomo-mode" data-m="focus" aria-pressed="true">Focus 25m</button>
           <button class="pomo-m" id="pomoBreakBtn" type="button" data-act="pomo-mode" data-m="break" aria-pressed="false">Break 5m</button>
         </div>
       </div>
       <div class="pomo-r">
-        <button class="pomo-btn" id="pomoToggleBtn" type="button" data-act="pomo-toggle">Start</button>
-        <button class="pomo-ico" id="pomoResetBtn" type="button" data-act="pomo-reset" aria-label="Reset timer" title="Reset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
-        <button class="pomo-ico" id="pomoMuteBtn" type="button" data-act="pomo-mute" aria-pressed="false" aria-label="Toggle chime sound" title="Chime sound"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+        <div class="pomo-ctrls">
+          <button class="pomo-btn" id="pomoToggleBtn" type="button" data-act="pomo-toggle">Start</button>
+          <button class="pomo-ico" id="pomoResetBtn" type="button" data-act="pomo-reset" aria-label="Reset timer" title="Reset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="pomo-ico" id="pomoMuteBtn" type="button" data-act="pomo-mute" aria-pressed="false" aria-label="Toggle chime sound" title="Chime sound"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+        </div>
         <div class="pomo-vol" id="pomoVol" role="group" aria-label="Chime volume">
           <button class="pomo-vbar on" type="button" data-act="pomo-vol" data-v="1" aria-label="Volume 20%"></button>
           <button class="pomo-vbar on" type="button" data-act="pomo-vol" data-v="2" aria-label="Volume 40%"></button>
@@ -499,8 +522,9 @@ textarea.txt{resize:vertical;line-height:1.45}
     <section class="home" id="home" aria-label="Needs a home" hidden></section>
     <section class="panel" id="panel" aria-label="Categories" hidden></section>
     <nav class="chips" id="chips" aria-label="Filter by category" hidden></nav>
-    <main id="noteList"></main>
+    <div id="noteList"></div>
   </div>
+  </main>
 
   <footer class="brand-foot">
     <div class="brand-foot-row">
@@ -545,6 +569,13 @@ textarea.txt{resize:vertical;line-height:1.45}
         <button class="btn sm" type="button" data-act="download-html">Download HTML</button>
         <button class="btn sm" type="button" data-act="download-json">Download JSON</button>
         <button class="btn sm" type="button" data-act="backup">Copy JSON</button>
+      </div>
+      <div class="restore" id="settingsBackupWrap" hidden><label class="lbl" for="settingsBackupTxt">Backup JSON. Select all and copy.</label><textarea class="txt" id="settingsBackupTxt" rows="4" readonly></textarea></div>
+    </div>
+    <div class="set-grp">
+      <span class="set-lbl">Walkthrough</span>
+      <div class="set-row">
+        <button class="btn sm" type="button" data-act="tour-start">Replay interactive walkthrough</button>
       </div>
     </div>
   </div>
@@ -767,15 +798,59 @@ function createBndrCoreEngine() {
     return len >= fence.len && trimmed.slice(len).trim() === '';
   }
 
-  function isHeading(line) { return /^#{1,6}\s+\S/.test(line.trim()); }
-  function isDivider(line) { return /^(?:---+|\*\*\*+|===+)\s*$/.test(line.trim()); }
-  function isListLine(line) { return /^\s*(?:[-*+•]\s+|\d+[.)]\s+|-\s*\[[ xX]\]\s+)/.test(line); }
+  /* Precompiled, ReDoS-safe linear-time regex table (hoisted once at engine init) */
+  var RX_HEADING         = /^#{1,6}[ \t]+\S/;
+  var RX_HEADING_PREFIX  = /^#{1,6}[ \t]+/;
+  var RX_DIVIDER         = /^(?:---+|\*\*\*+|===+)[ \t]*$/;
+  var RX_LIST_LINE       = /^[ \t]*(?:[-*+•][ \t]+|\d+[.)][ \t]+|-[ \t]*\[[ xX]\][ \t]+)/;
+  var RX_TASK_LIST       = /^[ \t]*[-*+][ \t]+\[([ xX])\][ \t]+/;
+  var RX_BULLET_LIST     = /^([ \t]*)[-*+][ \t]+/;
+  var RX_TABLE_SEP       = /^\|?[ \t:]*-{3,}[ \t:]*(?:\|[ \t:]*-{3,}[ \t:]*)+\|?$/;
+  var RX_BLOCKQUOTE      = /^[ \t]*>/;
+  var RX_BLOCKQUOTE_PRE  = /^>+[ \t]*/;
+  var RX_TRANSCRIPT      = /^(?:(?:user|assistant|system|me|them|q|a|speaker[ \t]*\d*)[ \t]*:|\[\d{1,2}:\d{2})/i;
+  var RX_CONTINUATION    = /^(?:also|and|but|however|note:|update:|re:|per[ \t]|follow.?up|ps:|p\.s\.)\b/i;
+  var RX_FENCE_LINE      = /^(`{3,}|~{3,})/m;
+  var RX_TRAIL_WS        = /[ \t]+$/;
+  var RX_MULTI_NL        = /\n{3,}/g;
+  var RX_NL_RUN          = /\n+/g;
+  var RX_WS_RUN          = /\s+/g;
+  var RX_TRIM_NL         = /^\n+|\n+$/g;
+  var RX_MD_LINK         = /!?\[([^\]\n]{1,300})\]\(([^)\n]{1,1000})\)/g;
+  var RX_MD_BOLD_A       = /\*\*([^*\n]+)\*\*/g;
+  var RX_MD_BOLD_U       = /__([^_\n]+)__/g;
+  var RX_MD_ITALIC_A     = /(^|[\s(])\*([^\s*\n](?:[^*\n]*[^\s*\n])?)\*(?=[\s).,;:!?]|$)/g;
+  var RX_MD_ITALIC_U     = /(^|[\s(])_([^\s_\n](?:[^_\n]*[^\s_\n])?)_(?=[\s).,;:!?]|$)/g;
+  var RX_MD_STRIKE       = /~~([^~\n]+)~~/g;
+  var RX_MD_CODE         = /`([^`\n]+)`/g;
+  var RX_TAG_KV          = /"\w+"\s*:\s*/;
+  var RX_TAG_CURRENCY    = /\$\s?\d[\d,.]*|\b\d[\d,.]*\s?(?:usd|bucks|per month|\/mo)\b/i;
+  var RX_TAG_FORMAL      = /\b(?:v\.|vs\.|section\s+\d|u\.s\.c\.|case\s*#|docket\s*#|exhibit\s+[a-z0-9])\b/i;
+  var RX_TAG_TRANSCRIPT  = /^(?:user|assistant|q|a|speaker)\s*:/im;
+  var RX_TAG_TS          = /\[\d{1,2}:\d{2}\]/;
+  var RX_TAG_LIST        = /^[ \t]*(?:[-*+•]|\d+[.)])[ \t]+/m;
+  var RX_TAG_TABLE_SEP   = /\|[ \t:]*-{3,}/;
+  var RX_NESTED_QUANT    = /\([^)]*[+*?][^)]*\)[+*?]|\([^)]*\|[^)]*\)[+*]{1,2}/;
+
+  function isBracketWrapped(t) {
+    var n = t.length;
+    if (n < 2) return false;
+    var first = t.charCodeAt(0), last = t.charCodeAt(n - 1);
+    return (first === 123 && last === 125) || (first === 91 && last === 93);
+  }
+  function compileSafeRegex(pattern) {
+    if (typeof pattern !== 'string' || !pattern || pattern.length > 160 || RX_NESTED_QUANT.test(pattern)) return null;
+    try { return new RegExp(pattern, 'i'); } catch (e) { return null; }
+  }
+  function isHeading(line) { return RX_HEADING.test(line.trim()); }
+  function isDivider(line) { return RX_DIVIDER.test(line.trim()); }
+  function isListLine(line) { return RX_LIST_LINE.test(line); }
   function isTableRow(line) { var t = line.trim(); return t.indexOf('|') !== -1 && (t.startsWith('|') || t.split('|').length >= 3); }
-  function isTableSep(line) { return /^\|?[\s:]*-{3,}[\s:]*(?:\|[\s:]*-{3,}[\s:]*)+\|?$/.test(line.trim()); }
-  function isBlockquote(line) { return /^\s*>/.test(line); }
-  function isTranscriptLine(line) { return /^(?:(?:user|assistant|system|me|them|q|a|speaker\s*\d*)\s*:|\[\d{1,2}:\d{2})/i.test(line.trim()); }
-  function isContinuation(block) { return /^(?:also|and|but|however|note:|update:|re:|per\s|follow.?up|ps:|p\.s\.)\b/i.test(block.trim()); }
-  function looksCodeish(text) { var t = String(text || '').trim(); return /^[\[{][\s\S]*[\]}]$/.test(t) || /^(`{3,}|~{3,})/m.test(t); }
+  function isTableSep(line) { var t = line.trim(); return t.indexOf('---') !== -1 && RX_TABLE_SEP.test(t); }
+  function isBlockquote(line) { return RX_BLOCKQUOTE.test(line); }
+  function isTranscriptLine(line) { return RX_TRANSCRIPT.test(line.trim()); }
+  function isContinuation(block) { return RX_CONTINUATION.test(block.trim()); }
+  function looksCodeish(text) { var t = String(text || '').trim(); return isBracketWrapped(t) || RX_FENCE_LINE.test(t); }
 
   function tryParseJsonBlock(str) {
     var t = String(str || '').trim();
@@ -854,14 +929,16 @@ function createBndrCoreEngine() {
   }
 
   function stripMarkdownInline(line) {
-    return line
-      .replace(/!?\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)')
-      .replace(/\*\*([^*]+)\*\*/g, '$1')
-      .replace(/__([^_]+)__/g, '$1')
-      .replace(/(^|[\s(])\*([^\s*][^*]*?)\*(?=[\s).,;:!?]|$)/g, '$1$2')
-      .replace(/(^|[\s(])_([^\s_][^_]*?)_(?=[\s).,;:!?]|$)/g, '$1$2')
-      .replace(/~~([^~]+)~~/g, '$1')
-      .replace(/`([^`]+)`/g, '$1');
+    if (!line || (line.indexOf('*') === -1 && line.indexOf('_') === -1 && line.indexOf('[') === -1 && line.indexOf('`') === -1 && line.indexOf('~') === -1)) {
+      return line;
+    }
+    var s = line;
+    if (s.indexOf('[') !== -1) s = s.replace(RX_MD_LINK, '$1 ($2)');
+    if (s.indexOf('*') !== -1) s = s.replace(RX_MD_BOLD_A, '$1').replace(RX_MD_ITALIC_A, '$1$2');
+    if (s.indexOf('_') !== -1) s = s.replace(RX_MD_BOLD_U, '$1').replace(RX_MD_ITALIC_U, '$1$2');
+    if (s.indexOf('~') !== -1) s = s.replace(RX_MD_STRIKE, '$1');
+    if (s.indexOf('`') !== -1) s = s.replace(RX_MD_CODE, '$1');
+    return s;
   }
 
   function splitTableCells(line) {
@@ -905,7 +982,7 @@ function createBndrCoreEngine() {
     }
 
     while (i < lines.length) {
-      var line = lines[i].replace(/[ \t]+$/g, '');
+      var line = lines[i].replace(RX_TRAIL_WS, '');
       var trimmed = line.trim();
 
       if (fence) {
@@ -986,24 +1063,28 @@ function createBndrCoreEngine() {
       }
 
       if (trimmed === '') { if (out.length && out[out.length - 1] !== '') out.push(''); i++; continue; }
-      if (/^#{1,6}\s+/.test(trimmed)) { out.push(stripMarkdownInline(trimmed.replace(/^#{1,6}\s+/, ''))); i++; continue; }
-      if (/^\s*[-*+]\s+\[([ xX])\]\s+/.test(line)) {
-        var doneMark = /^\s*[-*+]\s+\[[xX]\]/.test(line) ? '[x] ' : '[ ] ';
-        out.push('• ' + doneMark + stripMarkdownInline(line.replace(/^\s*[-*+]\s+\[[ xX]\]\s+/, '')));
+      var hm = RX_HEADING_PREFIX.exec(trimmed);
+      if (hm) { out.push(stripMarkdownInline(trimmed.slice(hm[0].length))); i++; continue; }
+      var tm = RX_TASK_LIST.exec(line);
+      if (tm) {
+        var doneMark = (tm[1] === 'x' || tm[1] === 'X') ? '[x] ' : '[ ] ';
+        out.push('• ' + doneMark + stripMarkdownInline(line.slice(tm[0].length)));
         i++; continue;
       }
-      if (/^\s*[-*+]\s+/.test(line)) {
-        var indent = (line.match(/^(\s*)/) || ['', ''])[1].length >= 2 ? '  ' : '';
-        out.push(indent + '• ' + stripMarkdownInline(line.replace(/^\s*[-*+]\s+/, '')));
+      var bm = RX_BULLET_LIST.exec(line);
+      if (bm) {
+        var indent = bm[1].length >= 2 ? '  ' : '';
+        out.push(indent + '• ' + stripMarkdownInline(line.slice(bm[0].length)));
         i++; continue;
       }
-      if (/^>+\s*/.test(trimmed)) { out.push(stripMarkdownInline(trimmed.replace(/^>+\s*/, ''))); i++; continue; }
+      var qm = RX_BLOCKQUOTE_PRE.exec(trimmed);
+      if (qm) { out.push(stripMarkdownInline(trimmed.slice(qm[0].length))); i++; continue; }
 
       out.push(stripMarkdownInline(line));
       i++;
     }
 
-    var normalized = out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    var normalized = out.join('\n').replace(RX_MULTI_NL, '\n\n').trim();
     var ok = verifyIsomorphism(raw, normalized);
     return { text: ok ? normalized : raw, changed: ok && normalized !== raw, verified: ok };
   }
@@ -1026,12 +1107,12 @@ function createBndrCoreEngine() {
   /* ================= Dynamic Format Signatures ================= */
   function formatTags(text) {
     var tags = [], t = String(text || '').trim();
-    if (/^[\[{][\s\S]*[\]}]$/.test(t) || /```/.test(t) || /"\w+"\s*:\s*/.test(t)) tags.push('structured_kv');
-    if (/\$\s?\d[\d,.]*|\b\d[\d,.]*\s?(?:usd|bucks|per month|\/mo)\b/i.test(t)) tags.push('numeric_currency');
-    if (/\b(?:v\.|vs\.|section\s+\d|u\.s\.c\.|case\s*#|docket\s*#|exhibit\s+[a-z0-9])\b/i.test(t)) tags.push('formal_ref');
-    if (/^(?:user|assistant|q|a|speaker)\s*:/im.test(t) || /\[\d{1,2}:\d{2}\]/.test(t)) tags.push('transcript');
-    if (/^\s*(?:[-*+•]|\d+[.)])\s+/m.test(t)) tags.push('list');
-    if (isTableRow(t) && /\|[\s:]*-{3,}/.test(t)) tags.push('table');
+    if (isBracketWrapped(t) || t.indexOf('```') !== -1 || RX_TAG_KV.test(t)) tags.push('structured_kv');
+    if (RX_TAG_CURRENCY.test(t)) tags.push('numeric_currency');
+    if (RX_TAG_FORMAL.test(t)) tags.push('formal_ref');
+    if (RX_TAG_TRANSCRIPT.test(t) || RX_TAG_TS.test(t)) tags.push('transcript');
+    if (RX_TAG_LIST.test(t)) tags.push('list');
+    if (isTableRow(t) && RX_TAG_TABLE_SEP.test(t)) tags.push('table');
     return tags;
   }
 
@@ -1146,7 +1227,7 @@ function createBndrCoreEngine() {
 
   var cachedCatsSig = '', cachedCatModels = null;
   function getCompiledCatModels(cats) {
-    var sig = cats.map(function (c) { return c.id + ':' + c.name + ':' + (c.kw || []).join(','); }).join('|');
+    var sig = cats.map(function (c) { return c.id + ':' + c.name + ':' + (c.nm == null ? '' : c.nm) + ':' + (c.kw || []).join(',') + ':' + (c.rx || []).join('\x00'); }).join('|');
     if (cachedCatModels && cachedCatsSig === sig) return cachedCatModels;
     cachedCatsSig = sig;
     cachedCatModels = cats.map(function (c) {
@@ -1162,7 +1243,7 @@ function createBndrCoreEngine() {
       function add(k, w) { if (!k || seen.has(k)) return; seen.add(k); kws.push({ forms: forms(k), w: w }); }
       add(tokenize(c.name).join(' '), c.nm == null ? 1 : c.nm);
       (c.kw || []).forEach(function (k) { var t = tokenize(k).join(' '); add(t, t.indexOf(' ') > -1 ? 1.8 : 1); });
-      var rx = (c.rx || []).map(function (r) { try { return new RegExp(r, 'i'); } catch (e) { return null; } }).filter(Boolean);
+      var rx = (c.rx || []).map(compileSafeRegex).filter(Boolean);
       return { id: c.id, kws: kws, rx: rx };
     });
     return cachedCatModels;
@@ -1551,7 +1632,10 @@ function createBndrCoreEngine() {
     focus: null, pending: false, highlightNoteId: null, expandedIds: new Set(),
     undoAct: null, snackT: null, snackAction: null,
     tourStep: -1,
-    settingsOpen: false
+    settingsOpen: false,
+    settingsOpener: null,
+    pendingPrune: false,
+    previewSeq: 0
   };
 
   function $(id) { return document.getElementById(id); }
@@ -1606,6 +1690,22 @@ function createBndrCoreEngine() {
       rawId: (d && typeof d.rawId === 'string') ? d.rawId.slice(0, 40) : null,
       ts: +(d && d.ts) || Date.now()
     };
+  }
+
+  function sanitizeMeta(rawMeta) {
+    if (!rawMeta || typeof rawMeta !== 'object') return;
+    if (rawMeta.lim === 3 || rawMeta.lim === 5) state.meta.lim = rawMeta.lim;
+    if (typeof rawMeta.bOpen === 'boolean') state.meta.bOpen = rawMeta.bOpen;
+    if (typeof rawMeta.dOpen === 'boolean') state.meta.dOpen = rawMeta.dOpen;
+    if (Number.isFinite(+rawMeta.cap)) state.meta.cap = Math.min(E.HARD_CAP, Math.max(Math.max(1, state.cats.length), Math.floor(+rawMeta.cap)));
+    if (typeof rawMeta.split === 'boolean') state.meta.split = rawMeta.split;
+    if (rawMeta.activeView === 'queue' || rawMeta.activeView === 'notes') state.meta.activeView = rawMeta.activeView;
+    if (typeof rawMeta.migrated === 'boolean') state.meta.migrated = rawMeta.migrated;
+    if (typeof rawMeta.tourDone === 'boolean') state.meta.tourDone = rawMeta.tourDone;
+    if (Number.isFinite(+rawMeta.pomoVol)) state.meta.pomoVol = Math.max(1, Math.min(5, Math.floor(+rawMeta.pomoVol)));
+    if (typeof rawMeta.pomoMuted === 'boolean') state.meta.pomoMuted = rawMeta.pomoMuted;
+    if (rawMeta.theme === 'light' || rawMeta.theme === 'dark' || rawMeta.theme === 'system') state.meta.theme = rawMeta.theme;
+    if (rawMeta.accent === 'sage' || rawMeta.accent === 'plum' || rawMeta.accent === 'rose' || rawMeta.accent === 'slate') state.meta.accent = rawMeta.accent;
   }
 
   function taskById(id) { for (var i = 0; i < state.tasks.length; i++) if (state.tasks[i].id === id) return state.tasks[i]; return null; }
@@ -1814,9 +1914,9 @@ function createBndrCoreEngine() {
           if (fb) {
             var d = JSON.parse(fb);
             if (d) {
-              if (d.meta) state.meta = Object.assign(state.meta, d.meta);
               if (Array.isArray(d.tasks)) state.tasks = d.tasks.map(normTask);
               if (Array.isArray(d.cats)) state.cats = d.cats.slice(0, E.HARD_CAP).map(normCat);
+              if (d.meta) sanitizeMeta(d.meta);
               if (Array.isArray(d.notes)) d.notes.forEach(function (n) { if (n && n.id) state.notes.set(n.id, normNote(n.id, n)); });
               if (d.dumps && typeof d.dumps === 'object') Object.keys(d.dumps).forEach(function (k) { state.knownRawIds.add(k); state.dumpCache.set(k, d.dumps[k]); });
               if (d.notesLearner) state.notesLearner = E.normNotesLearner(d.notesLearner);
@@ -1832,9 +1932,9 @@ function createBndrCoreEngine() {
         idbGet('meta', 'app'), idbGetAll('tasks'), idbGetAll('categories'),
         idbGetAll('notes'), idbGetAllKeys('dumps'), idbGetAll('learner')
       ]).then(function (res) {
-        if (res[0]) state.meta = Object.assign(state.meta, res[0]);
         if (res[1].length) state.tasks = res[1].map(normTask);
         if (res[2].length) { res[2].sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); state.cats = res[2].slice(0, E.HARD_CAP).map(normCat); }
+        if (res[0]) sanitizeMeta(res[0]);
         res[3].forEach(function (n) { if (n && n.id) state.notes.set(n.id, normNote(n.id, n)); });
         res[4].forEach(function (k) { state.knownRawIds.add(String(k)); });
         res[5].forEach(function (lr) {
@@ -1872,7 +1972,9 @@ function createBndrCoreEngine() {
         '  } catch (err) { self.postMessage({ id: msg.id, ok: false, error: String(err) }); }',
         '};'
       ].join('\n');
-      workerInst = new Worker(URL.createObjectURL(new Blob([code], { type: 'application/javascript' })));
+      var workerUrl = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
+      workerInst = new Worker(workerUrl);
+      try { URL.revokeObjectURL(workerUrl); } catch (e) {}
       workerInst.onmessage = function (ev) {
         var d = ev.data;
         if (!d || !workerPending.has(d.id)) return;
@@ -1881,9 +1983,11 @@ function createBndrCoreEngine() {
         if (d.ok) p.resolve(d); else p.reject(new Error(d.error || 'Worker fallback'));
       };
       workerInst.onerror = function () {
+        var dead = workerInst;
+        workerInst = null;
+        try { if (dead) dead.terminate(); } catch (e) {}
         workerPending.forEach(function (p) { p.reject(new Error('Worker fallback')); });
         workerPending.clear();
-        workerInst = null;
       };
       return workerInst;
     } catch (e) { return null; }
@@ -1928,16 +2032,23 @@ function createBndrCoreEngine() {
 
   function syncViewFromHash() {
     if (typeof location === 'undefined') return;
-    if (location.hash === '#notes') state.meta.activeView = 'notes';
-    else if (location.hash === '#queue') state.meta.activeView = 'queue';
+    var h = String(location.hash || '').toLowerCase();
+    if (h === '#notes') state.meta.activeView = 'notes';
+    else if (h === '#queue') state.meta.activeView = 'queue';
   }
 
   /* ================= Minimal, Calm Snack Bar ================= */
+  function flushDeferredPrune() {
+    if (!ui.pendingPrune) return;
+    ui.pendingPrune = false;
+    pruneUnusedDumps();
+  }
+
   function showSnack(msg, undo, extraAction) {
+    if (ui.pendingPrune && (!undo || (undo.type !== 'n-del' && undo.type !== 'n-clear-all'))) flushDeferredPrune();
     ui.undoAct = undo || null;
     ui.snackAction = extraAction || null;
     var el = $('snackBar');
-    if (ui.settingsOpen && e.target && e.target.id === 'settingsModal') { ui.settingsOpen = false; renderSettingsModal(); return; }
     if (!el) return;
     el.hidden = false;
     el.innerHTML = '<div class="snack-in"><span class="snack-t"></span>' +
@@ -1948,10 +2059,12 @@ function createBndrCoreEngine() {
     ui.snackT = setTimeout(hideSnack, undo ? 12000 : 5000);
   }
 
-  function hideSnack() {
+  function hideSnack(skipPrune) {
+    clearTimeout(ui.snackT);
     ui.undoAct = null; ui.snackAction = null;
     var el = $('snackBar');
     if (el) { el.hidden = true; el.innerHTML = ''; }
+    if (!skipPrune) flushDeferredPrune();
   }
 
   function doUndo() {
@@ -1959,16 +2072,26 @@ function createBndrCoreEngine() {
     if (!u) return;
     if (u.type === 'q-del' && u.t) { if (!taskById(u.t.id)) state.tasks.push(u.t); persistAll(['tasks']); }
     else if (u.type === 'q-clear-all' && Array.isArray(u.prev)) { state.tasks = u.prev; persistAll(['tasks']); }
-    else if (u.type === 'n-file' && Array.isArray(u.ids)) { u.ids.forEach(function (id) { state.notes.delete(id); index.removeNote(id); }); pruneUnusedDumps(); persistAll(['notes']); }
-    else if (u.type === 'n-del' && u.note) { state.notes.set(u.note.id, u.note); index.addNote(u.note); persistAll(['notes']); }
+    else if (u.type === 'q-clear-done' && Array.isArray(u.prev)) { state.tasks = u.prev; persistAll(['tasks']); }
+    else if (u.type === 'n-file' && u.snap) {
+      state.cats = (u.snap.cats || []).map(normCat);
+      state.notes.clear();
+      (u.snap.notes || []).forEach(function (n) { state.notes.set(n.id, n); });
+      if (u.snap.notesLearner) state.notesLearner = E.normNotesLearner(u.snap.notesLearner);
+      index.rebuild(Array.from(state.notes.values()));
+      pruneUnusedDumps();
+      persistAll(['categories', 'notes', 'learner']);
+    }
+    else if (u.type === 'n-del' && u.note) { ui.pendingPrune = false; state.notes.set(u.note.id, u.note); index.addNote(u.note); persistAll(['notes']); }
     else if (u.type === 'n-clear-all' && u.snap) {
+      ui.pendingPrune = false;
       state.cats = (u.snap.cats || []).map(normCat); state.meta.cap = u.snap.cap || E.HARD_CAP;
       state.notes.clear(); (u.snap.notes || []).forEach(function (n) { state.notes.set(n.id, n); });
       if (u.snap.notesLearner) state.notesLearner = E.normNotesLearner(u.snap.notesLearner);
       index.rebuild(Array.from(state.notes.values()));
       persistAll(['meta', 'categories', 'notes', 'learner']);
     }
-    hideSnack(); renderAll(true);
+    hideSnack(true); renderAll(true);
   }
 
   /* ================= Long-Text Non-Destructive DOM Fold (> 600 chars) ================= */
@@ -2021,7 +2144,12 @@ function createBndrCoreEngine() {
     if (!res) { if (inp) inp.focus(); return; }
     if (inp) { inp.value = ''; inp.focus(); }
     if ($('pSel')) $('pSel').value = 'signal';
-    if (res.task.needsClarification) ui.clarifyId = res.task.id;
+    var activeIds = undoneTasks().slice(0, state.meta.lim).map(function (t) { return t.id; });
+    if (activeIds.indexOf(res.task.id) !== -1) {
+      if (res.task.needsClarification) ui.clarifyId = res.task.id;
+    } else {
+      showSnack('Added to Buried (' + (res.task.needsClarification ? 'Clarify' : E.TL[res.task.tier]) + ').');
+    }
     renderAll(true);
   }
 
@@ -2093,7 +2221,7 @@ function createBndrCoreEngine() {
     ui.filter = 'all'; ui.highlightNoteId = noteId;
     setView('notes');
     setTimeout(function () {
-      var el = document.querySelector('[data-note-id="' + noteId + '"]');
+      var el = Array.prototype.find.call(document.querySelectorAll('[data-note-id]'), function (node) { return node.getAttribute('data-note-id') === noteId; });
       if (el && typeof el.scrollIntoView === 'function') { try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
       setTimeout(function () { if (ui.highlightNoteId === noteId) { ui.highlightNoteId = null; renderNotesView(); } }, 2200);
     }, 40);
@@ -2138,22 +2266,29 @@ function createBndrCoreEngine() {
     });
   }
 
+  var MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
   function ingestUploadedFiles(fileList) {
     var files = Array.prototype.slice.call(fileList || []).filter(Boolean);
     if (!files.length) return Promise.resolve();
+    var skipped = 0;
     return Promise.all(files.map(function (f) {
+      if (typeof f.size === 'number' && f.size > MAX_UPLOAD_BYTES) { skipped++; return Promise.resolve(''); }
       return readFileAsText(f).then(function (txt) {
-        var clean = String(txt || '').replace(/^\uFEFF/, '').trim();
+        var str = String(txt || '');
+        if (str.indexOf('\u0000') !== -1) { skipped++; return ''; }
+        var clean = str.replace(/^\uFEFF/, '').trim();
         if (!clean) return '';
         var baseName = String(f.name || 'file').replace(/\.[^.]+$/, '');
         return files.length > 1 ? ('# ' + baseName + '\n' + clean) : clean;
-      }).catch(function () { return ''; });
+      }).catch(function () { skipped++; return ''; });
     })).then(function (parts) {
       var valid = parts.filter(Boolean);
-      if (!valid.length) { showSnack('Choose a readable text, Markdown, JSON, or CSV file.'); return; }
+      if (!valid.length) { showSnack('Choose a readable text, Markdown, JSON, or CSV file under 5 MB.'); return; }
       var combined = valid.join('\n\n---\n\n');
       var ta = $('nInp');
       if (ta) ta.value = ta.value.trim() ? (ta.value.trim() + '\n\n---\n\n' + combined) : combined;
+      if (skipped) showSnack('Skipped ' + skipped + ' unreadable or oversized file' + (skipped === 1 ? '' : 's') + '.');
       return buildPreview();
     });
   }
@@ -2161,7 +2296,9 @@ function createBndrCoreEngine() {
   function buildPreview() {
     var ta = $('nInp'), raw = ta ? ta.value : '';
     if (!raw.trim()) { if (ta) ta.focus(); return Promise.resolve(); }
+    var seq = ++ui.previewSeq;
     return runPreviewPipeline(raw, !!state.meta.split).then(function (items) {
+      if (seq !== ui.previewSeq) return;
       ui.preview = { raw: raw, showRaw: false, items: items };
       renderAll(true);
     });
@@ -2177,7 +2314,7 @@ function createBndrCoreEngine() {
     prev.rawSeg = combinedRaw; prev.t = norm.text; prev.normalized = norm.changed;
     prev.c = cls.cat; prev.conf = cls.conf; prev.alts = cls.alts;
     prev.suggestedName = cls.conf === 'none' ? E.suggestName(norm.text, state.cats) : '';
-    prev.approveNew = false; prev.recalcCat = (cls.conf === 'none' && atCap) ? E.bestFitAtCap(combinedRaw, state.cats, index, state.notesLearner) : null;
+    prev.approveNew = false; prev.userPicked = false; prev.userApprovedUncertain = false; prev.recalcCat = (cls.conf === 'none' && atCap) ? E.bestFitAtCap(combinedRaw, state.cats, index, state.notesLearner) : null;
     ui.preview.items.splice(idx, 1);
     persistAll(['learner']); renderAll(true);
   }
@@ -2186,10 +2323,12 @@ function createBndrCoreEngine() {
     var expectedCount = state.notes.size, moved = 0;
     state.notes.forEach(function (n) {
       if (n.p === 1 && catOf(n)) return;
+      index.removeNote(n.id);
       var cls = E.classifySegment(n.t, state.cats, index, state.notesLearner);
       var target = cls.cat || E.bestFitAtCap(n.t, state.cats, index, state.notesLearner);
       var conf = cls.cat ? cls.conf : 'recalculated';
-      if (target && (n.c !== target || n.conf !== conf)) { n.c = target; n.conf = conf; index.addNote(n); moved++; }
+      if (target && (n.c !== target || n.conf !== conf)) { n.c = target; n.conf = conf; moved++; }
+      index.addNote(n);
     });
     if (state.notes.size !== expectedCount) throw new Error('Retention check');
     return moved;
@@ -2198,8 +2337,9 @@ function createBndrCoreEngine() {
   function confirmPreview() {
     if (!ui.preview || !ui.preview.items.length) return Promise.resolve();
     var pv = ui.preview, beforeCount = state.notes.size, incomingCount = pv.items.length, now = Date.now();
+    var preSnap = { cats: clone(state.cats), notes: clone(Array.from(state.notes.values())), notesLearner: clone(state.notesLearner) };
     var anyNorm = pv.items.some(function (x) { return x.normalized; });
-    var rawId = (pv.items.length > 1 || anyNorm) ? ('raw_' + now.toString(36)) : null;
+    var rawId = (pv.items.length > 1 || anyNorm) ? ('raw_' + uid()) : null;
     var dumpPromise = rawId ? idbPutDump(rawId, pv.raw) : Promise.resolve();
     var createdCats = [], recalcTriggered = false, addedIds = [], tally = {};
 
@@ -2221,7 +2361,7 @@ function createBndrCoreEngine() {
         targetCat = item.recalcCat || E.bestFitAtCap(item.t, state.cats, index, state.notesLearner);
         finalConf = 'recalculated'; recalcTriggered = true;
       }
-      if (item.userApprovedUncertain && targetCat) {
+      if ((item.userApprovedUncertain || item.userPicked) && targetCat) {
         manual = 1; finalConf = 'strong';
         E.updateNotesLearner(state.notesLearner, targetCat, item.t, 1);
       }
@@ -2242,8 +2382,8 @@ function createBndrCoreEngine() {
       var parts = Object.keys(tally).map(function (k) { return k + ' ' + tally[k]; }).join(' · ');
       var msg = 'Saved ' + addedIds.length + (addedIds.length === 1 ? ' note' : ' notes') + ': ' + parts;
       if (createdCats.length) msg += ' · Created ' + createdCats.join(', ');
-      if (recalcTriggered) msg += ' · 10/10 cap (' + (retainedOk ? '100% retained' : afterCount + ' retained') + ')';
-      showSnack(msg, { type: 'n-file', ids: addedIds });
+      if (recalcTriggered) msg += ' · ' + state.cats.length + '/' + state.meta.cap + ' cap (' + (retainedOk ? '100% retained' : afterCount + ' retained') + ')';
+      showSnack(msg, { type: 'n-file', ids: addedIds, snap: preSnap });
       renderAll(true);
       if ($('nInp')) $('nInp').focus();
     });
@@ -2276,7 +2416,7 @@ function createBndrCoreEngine() {
     if (state.cats.length >= state.meta.cap) {
       var moved = recalculateAllAtCap();
       persistAll(['notes']); renderAll(true);
-      showSnack('10/10 cap active. Placed ' + moved + ' note(s) with 100% retention.');
+      showSnack(state.cats.length + '/' + state.meta.cap + ' cap active. Placed ' + moved + ' note(s) with 100% retention.');
       return;
     }
     var inp = $('sg_' + id), name = cleanName(inp ? inp.value : '');
@@ -2294,6 +2434,7 @@ function createBndrCoreEngine() {
     var t = ui.editText || '';
     if (!t.trim()) { showSnack('Enter text to save, or choose Delete.'); return; }
     n.t = t;
+    index.removeNote(n.id);
     if (n.p === 0) { var cls = E.classifySegment(n.t, state.cats, index, state.notesLearner); n.c = cls.cat; n.conf = cls.conf; }
     index.addNote(n); ui.editing = null;
     persistAll(['notes']); renderAll(true);
@@ -2302,7 +2443,7 @@ function createBndrCoreEngine() {
   function deleteNote(id) {
     var n = state.notes.get(id);
     if (!n) return;
-    state.notes.delete(id); index.removeNote(id); pruneUnusedDumps();
+    state.notes.delete(id); index.removeNote(id); ui.pendingPrune = true;
     persistAll(['notes']); renderAll(true);
     showSnack('Note removed.', { type: 'n-del', note: n });
   }
@@ -2311,10 +2452,12 @@ function createBndrCoreEngine() {
     var moved = 0;
     state.notes.forEach(function (n) {
       if (n.p === 0) {
+        index.removeNote(n.id);
         var cls = E.classifySegment(n.t, state.cats, index, state.notesLearner);
         var nextCat = cls.cat, nextConf = cls.conf;
         if (!nextCat && state.cats.length >= state.meta.cap) { nextCat = E.bestFitAtCap(n.t, state.cats, index, state.notesLearner); nextConf = 'recalculated'; }
-        if (nextCat !== n.c || nextConf !== n.conf) { n.c = nextCat; n.conf = nextConf; index.addNote(n); moved++; }
+        if (nextCat !== n.c || nextConf !== n.conf) { n.c = nextCat; n.conf = nextConf; moved++; }
+        index.addNote(n);
       }
     });
     persistAll(['notes']); renderAll(true);
@@ -2335,15 +2478,23 @@ function createBndrCoreEngine() {
     var c = catById(cid);
     if (!c) return;
     state.cats = state.cats.filter(function (x) { return x.id !== cid; });
+    var deletedToks = state.notesLearner.classTokenCounts && state.notesLearner.classTokenCounts[cid];
+    if (deletedToks && state.notesLearner.vocab) {
+      Object.keys(deletedToks).forEach(function (tok) {
+        var nextV = (state.notesLearner.vocab[tok] || 1) - 1;
+        if (nextV <= 0) delete state.notesLearner.vocab[tok];
+        else state.notesLearner.vocab[tok] = nextV;
+      });
+    }
     delete state.notesLearner.classDocCounts[cid];
     delete state.notesLearner.classTokenCounts[cid];
     delete state.notesLearner.classTotalTokens[cid];
-    state.notes.forEach(function (n) {
-      if (n.c === cid) {
-        n.p = 0;
-        var cls = E.classifySegment(n.t, state.cats, index, state.notesLearner);
-        n.c = cls.cat; n.conf = cls.conf; index.addNote(n);
-      }
+    var affected = [];
+    state.notes.forEach(function (n) { if (n.c === cid) { index.removeNote(n.id); affected.push(n); } });
+    affected.forEach(function (n) {
+      n.p = 0;
+      var cls = E.classifySegment(n.t, state.cats, index, state.notesLearner);
+      n.c = cls.cat; n.conf = cls.conf; index.addNote(n);
     });
     if (ui.filter === cid) ui.filter = 'all';
     ui.confirmDelCat = null;
@@ -2406,10 +2557,13 @@ function createBndrCoreEngine() {
     }).join('');
     if (grouped.__unplaced && grouped.__unplaced.length) {
       notesSections += '<section><h3>Needs a home (' + grouped.__unplaced.length + ')</h3>' +
-        grouped.__unplaced.map(function (n) { return '<article class="card"><pre class="txt">' + esc(n.t) + '</pre></article>'; }).join('') + '</section>';
+        grouped.__unplaced.map(function (n) {
+          var raw = (n.rawId && payload.dumps[n.rawId]) ? '<details><summary>Original source</summary><pre class="raw">' + esc(payload.dumps[n.rawId]) + '</pre></details>' : '';
+          return '<article class="card"><pre class="txt">' + esc(n.t) + '</pre>' + raw + '</article>';
+        }).join('') + '</section>';
     }
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<title>Deskside™ Data Export — ' + esc(payload.exportedAt.slice(0, 10)) + '</title>' +
+      '<title>Deskside™ Data Export | ' + esc(payload.exportedAt.slice(0, 10)) + '</title>' +
       '<style>body{font-family:Inter,system-ui,-apple-system,sans-serif;background:#f6f4f1;color:#1c1917;margin:0;padding:32px 16px;line-height:1.5}' +
       '.wrap{max-width:760px;margin:0 auto}h1{margin:0;font-size:22px;font-weight:900;font-style:italic;letter-spacing:-.04em}' +
       'h2{margin:28px 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#66605a;border-bottom:1px solid #e5e1db;padding-bottom:6px}' +
@@ -2417,11 +2571,11 @@ function createBndrCoreEngine() {
       '.card{background:#fff;border:1px solid #e5e1db;border-radius:10px;padding:12px 14px;margin-bottom:8px}.meta{font-size:11px;color:#736d66;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}' +
       '.txt,.raw{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit}.raw{font-family:ui-monospace,monospace;font-size:12px;background:#f6f4f1;padding:8px;border-radius:6px;margin-top:6px}' +
       'details{margin-top:8px;font-size:12px;color:#66605a}.muted{font-size:13px;color:#736d66}</style></head><body><div class="wrap">' +
-      '<h1>Deskside™ — Data Snapshot</h1><p class="muted">Exported ' + esc(payload.exportedAt) + '</p>' +
+      '<h1>Deskside™ Data Snapshot</h1><p class="muted">Exported ' + esc(payload.exportedAt) + '</p>' +
       '<div class="stats"><div class="stat"><strong>' + openT.length + '</strong> active tasks</div><div class="stat"><strong>' + doneT.length + '</strong> completed tasks</div>' +
       '<div class="stat"><strong>' + payload.notes.length + '</strong> notes</div><div class="stat"><strong>' + payload.categories.length + '</strong> categories</div></div>' +
-      '<h2>Focus Queue — Active</h2>' + renderTaskRows(openT) +
-      '<h2>Focus Queue — Completed</h2>' + renderTaskRows(doneT) +
+      '<h2>Focus Queue: Active</h2>' + renderTaskRows(openT) +
+      '<h2>Focus Queue: Completed</h2>' + renderTaskRows(doneT) +
       '<h2>Note Sorter</h2>' + (notesSections || '<p class="muted">No notes stored.</p>') +
       '</div></body></html>';
   }
@@ -2431,7 +2585,8 @@ function createBndrCoreEngine() {
       var json = JSON.stringify(payload, null, 2);
       var fname = 'deskside-backup-' + payload.exportedAt.slice(0, 10) + '.json';
       if (!triggerDownload(fname, json, 'application/json;charset=utf-8')) {
-        ui.backupText = json; renderPanel();
+        ui.backupText = json;
+        if (ui.settingsOpen) renderSettingsModal(); else { ui.panel = true; renderPanel(); }
         showSnack('Backup ready below. Select all to copy.');
       }
       return json;
@@ -2453,7 +2608,7 @@ function createBndrCoreEngine() {
     return buildUnifiedPayload().then(function (payload) {
       var json = JSON.stringify(payload);
       var done = function () { showSnack('Backup copied to clipboard.'); };
-      var fail = function () { ui.backupText = json; renderPanel(); showSnack('Backup ready below. Select all to copy.'); };
+      var fail = function () { ui.backupText = json; if (ui.settingsOpen) renderSettingsModal(); else { ui.panel = true; renderPanel(); } showSnack('Backup ready below. Select all to copy.'); };
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(done, fail);
         else fail();
@@ -2472,16 +2627,17 @@ function createBndrCoreEngine() {
 
     var dumpWrites = [];
     if (d.app === 'bndr-unified') {
-      if (d.meta) state.meta = Object.assign(state.meta, d.meta, { key: 'app' });
-      if (Array.isArray(d.tasks)) state.tasks = d.tasks.map(normTask);
-      if (Array.isArray(d.categories)) state.cats = d.categories.slice(0, E.HARD_CAP).map(normCat);
+      state.tasks = Array.isArray(d.tasks) ? d.tasks.map(normTask) : [];
+      state.cats = Array.isArray(d.categories) ? d.categories.slice(0, E.HARD_CAP).map(normCat) : [];
+      if (d.meta) sanitizeMeta(d.meta);
       state.notes.clear();
       if (Array.isArray(d.notes)) d.notes.forEach(function (n) { if (n && n.id) state.notes.set(String(n.id).slice(0, 40), normNote(n.id, n)); });
       if (d.dumps && typeof d.dumps === 'object') Object.keys(d.dumps).forEach(function (k) { dumpWrites.push(idbPutDump(k, String(d.dumps[k]))); });
-      if (d.learner && d.learner.notes) state.notesLearner = E.normNotesLearner(d.learner.notes);
-      if (d.learner && d.learner.queue) state.queueLearner = E.normQueueLearner(d.learner.queue);
+      state.notesLearner = (d.learner && d.learner.notes) ? E.normNotesLearner(d.learner.notes) : E.defaultNotesLearner();
+      state.queueLearner = (d.learner && d.learner.queue) ? E.normQueueLearner(d.learner.queue) : E.defaultQueueLearner();
     } else if (d.app === 'bndr-note-sorter' || d.app === 'note-sorter') {
       state.notes.clear();
+      state.notesLearner = E.defaultNotesLearner();
       if (d.cfg && Array.isArray(d.cfg.cats)) {
         state.cats = d.cfg.cats.slice(0, E.HARD_CAP).map(normCat);
         state.meta.cap = Math.min(E.HARD_CAP, Math.max(4, Math.max(+d.cfg.cap || E.HARD_CAP, state.cats.length)));
@@ -2496,7 +2652,7 @@ function createBndrCoreEngine() {
 
     index.rebuild(Array.from(state.notes.values()));
     ui.restore = false; ui.restoreArm = false; ui.restoreText = ''; ui.filter = 'all';
-    Promise.all(dumpWrites).then(function () { return persistAll(['meta', 'tasks', 'notes', 'categories', 'learner']); }).then(function () {
+    Promise.all(dumpWrites).then(function () { return pruneUnusedDumps(); }).then(function () { return persistAll(['meta', 'tasks', 'notes', 'categories', 'learner']); }).then(function () {
       renderAll(true);
       showSnack('Restored ' + state.tasks.length + ' tasks and ' + state.notes.size + ' notes.');
     });
@@ -2516,6 +2672,22 @@ function createBndrCoreEngine() {
     else root.setAttribute('data-accent', ac);
   }
 
+  function openSettingsModal(opener) {
+    ui.settingsOpener = opener || document.activeElement || null;
+    ui.settingsOpen = true;
+    renderSettingsModal();
+    var closeBtn = $('settingsModal') && $('settingsModal').querySelector('[data-act="settings-close"]');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeSettingsModal() {
+    ui.settingsOpen = false;
+    ui.backupText = '';
+    renderSettingsModal();
+    if (ui.settingsOpener && typeof ui.settingsOpener.focus === 'function') { try { ui.settingsOpener.focus(); } catch (e) {} }
+    ui.settingsOpener = null;
+  }
+
   function renderSettingsModal() {
     var modal = $('settingsModal');
     if (!modal) return;
@@ -2525,6 +2697,8 @@ function createBndrCoreEngine() {
     var tr = $('themeRow'), ar = $('accentRow');
     if (tr) Array.prototype.forEach.call(tr.querySelectorAll('[data-act="set-theme"]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === th)); });
     if (ar) Array.prototype.forEach.call(ar.querySelectorAll('[data-act="set-accent"]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === ac)); });
+    var sbw = $('settingsBackupWrap'), sbt = $('settingsBackupTxt');
+    if (sbw && sbt) { sbw.hidden = !ui.backupText; if (ui.backupText) sbt.value = ui.backupText; }
   }
 
   function setTheme(v) {
@@ -2544,18 +2718,27 @@ function createBndrCoreEngine() {
   /* ================= Studio Pomodoro Timer & Soft Web Audio Chime ================= */
   var POMO_DUR = { focus: 25 * 60, break: 5 * 60 };
   var pomo = { mode: 'focus', remaining: POMO_DUR.focus, running: false, endAt: 0, timerId: null };
+  var pomoAudioCtx = null;
+
+  function ensureAudioUnlocked() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!pomoAudioCtx || pomoAudioCtx.state === 'closed') pomoAudioCtx = new AC();
+      if (pomoAudioCtx.state === 'suspended' && typeof pomoAudioCtx.resume === 'function') pomoAudioCtx.resume().catch(function () {});
+      return pomoAudioCtx;
+    } catch (e) { return null; }
+  }
 
   function playSoftChime(volLevel) {
     if (state.meta.pomoMuted) return;
     var level = Math.max(0, Math.min(5, volLevel !== undefined ? volLevel : (state.meta.pomoVol || 3)));
     if (level <= 0) return;
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
+    var ctx = ensureAudioUnlocked();
+    if (!ctx) return;
     try {
-      var ctx = new AC();
       var now = ctx.currentTime;
       var peak = 0.03 + (level / 5) * 0.14;
-      // Soft two-note warm harmonic bell (C5 -> G5 gentle fifth with slow exponential decay)
       [523.25, 783.99].forEach(function (freq, idx) {
         var osc = ctx.createOscillator();
         var gain = ctx.createGain();
@@ -2569,7 +2752,6 @@ function createBndrCoreEngine() {
         osc.start(now + idx * 0.22);
         osc.stop(now + idx * 0.22 + 1.5);
       });
-      setTimeout(function () { try { ctx.close(); } catch (e) {} }, 2000);
     } catch (e) {}
   }
 
@@ -2633,6 +2815,7 @@ function createBndrCoreEngine() {
       pomo.running = false;
       stopPomoTick();
     } else {
+      ensureAudioUnlocked();
       if (pomo.remaining <= 0) pomo.remaining = POMO_DUR[pomo.mode];
       pomo.running = true;
       pomo.endAt = Date.now() + pomo.remaining * 1000;
@@ -2750,7 +2933,7 @@ function createBndrCoreEngine() {
     setTimeout(function () { if (card) card.classList.remove('step-flip'); positionTour(); }, 90);
   }
 
-  function startTour() { ui.tourStep = 0; renderTour(); }
+  function startTour() { if (ui.settingsOpen) { ui.settingsOpen = false; renderSettingsModal(); } ui.tourStep = 0; renderTour(); }
   function closeTour() { ui.tourStep = -1; state.meta.tourDone = true; persistAll(['meta']); renderTour(); }
   function nextTourStep() { if (ui.tourStep + 1 >= TOUR_STEPS.length) closeTour(); else { ui.tourStep++; renderTour(); } }
   function prevTourStep() { if (ui.tourStep > 0) { ui.tourStep--; renderTour(); } }
@@ -2773,7 +2956,7 @@ function createBndrCoreEngine() {
   function confBadge(conf) {
     if (conf === 'strong') return '<span class="conf strong">Strong match</span>';
     if (conf === 'uncertain') return '<span class="conf uncertain">Uncertain match</span>';
-    if (conf === 'recalculated') return '<span class="conf recalc">Recalculated (10/10)</span>';
+    if (conf === 'recalculated') return '<span class="conf recalc">Recalculated (' + state.cats.length + '/' + state.meta.cap + ')</span>';
     return '<span class="conf none">New topic</span>';
   }
 
@@ -2797,8 +2980,8 @@ function createBndrCoreEngine() {
       [3, 5].forEach(function (n) { $('btn' + n).setAttribute('aria-pressed', String(state.meta.lim === n)); });
     } else {
       $('headerMeta').textContent = state.notes.size
-        ? state.notes.size + (state.notes.size === 1 ? ' note' : ' notes') + ' · ' + state.cats.length + ' of ' + state.meta.cap + ' categories'
-        : state.cats.length + ' of ' + state.meta.cap + ' categories';
+        ? state.notes.size + (state.notes.size === 1 ? ' note' : ' notes')
+        : '';
     }
   }
 
@@ -2886,7 +3069,7 @@ function createBndrCoreEngine() {
         var cObj = item.c ? catById(item.c) : null, recalcObj = item.recalcCat ? catById(item.recalcCat) : null, newCatBlock = '';
         if (item.conf === 'none' && !item.c) {
           newCatBlock = atCap
-            ? '<p class="cap-note">10/10 category cap active. Auto-fit places this in <strong>' + esc(recalcObj ? recalcObj.name : 'closest fit') + '</strong> with 100% retention.</p>'
+            ? '<p class="cap-note">' + state.cats.length + '/' + state.meta.cap + ' category cap active. Auto-fit places this in <strong>' + esc(recalcObj ? recalcObj.name : 'closest fit') + '</strong> with 100% retention.</p>'
             : '<div class="new-row"><label class="opt"><input type="checkbox" data-f="pv-approve" data-idx="' + idx + '"' + (item.approveNew ? ' checked' : '') + '> Approve new category:</label>' +
               '<input class="txt" type="text" maxlength="40" data-f="pv-newname" data-idx="' + idx + '" value="' + esc(item.suggestedName) + '" aria-label="Suggested new category name"></div>';
         }
@@ -2910,7 +3093,8 @@ function createBndrCoreEngine() {
     var recalcBtn = atCap ? '<button class="btn sm" type="button" data-act="recalc-cap">Recalculate across ' + state.meta.cap + ' (100% retention)</button>' : '';
     el.innerHTML = '<div class="home-h"><div><h2>Needs a home</h2><p class="sub">' + un.length + (un.length === 1 ? ' note ready' : ' notes ready') + ' to file into a category.</p></div>' + recalcBtn + '</div>' +
       un.map(function (n) {
-        return '<div class="home-n" data-note-id="' + esc(n.id) + '">' + renderFoldableText(n.id, n.t, true) +
+        var hlCls = ui.highlightNoteId === n.id ? ' highlighted' : '';
+        return '<div class="home-n' + hlCls + '" data-note-id="' + esc(n.id) + '">' + renderFoldableText(n.id, n.t, true) +
           '<div class="file-as"><span class="lbl">File under</span>' + catButtons(n.id, 'n-refile', null) + '</div>' +
           (atCap
             ? '<p class="cap-note">At the ' + state.meta.cap + '-category cap. Pick a category above or recalculate to retain all notes.</p>'
@@ -2979,7 +3163,7 @@ function createBndrCoreEngine() {
     var counts = {};
     state.notes.forEach(function (n) { if (n.c) counts[n.c] = (counts[n.c] || 0) + 1; });
     var atCap = state.cats.length >= state.meta.cap;
-    el.innerHTML = '<div class="panel-h"><h2>Categories &amp; Data</h2><span class="sub">' + state.cats.length + ' of ' + state.meta.cap + ' used (max ' + E.HARD_CAP + ')</span></div>' +
+    el.innerHTML = '<div class="panel-h"><h2>Categories &amp; Data</h2><span class="sub">' + state.cats.length + ' / ' + state.meta.cap + '</span></div>' +
       '<p class="sub">Notes prefer existing categories. New categories require your approval up to ' + state.meta.cap + '; at the cap, notes recalculate with 100% retention.</p>' +
       state.cats.map(function (c) {
         var cid = esc(c.id);
@@ -3022,17 +3206,22 @@ function createBndrCoreEngine() {
     renderPomo();
     renderSettingsModal();
     if (state.meta.activeView === 'queue') renderQueueView(); else renderNotesView();
-    if (ui.focus) { var f = document.querySelector(ui.focus); if (f) f.focus(); ui.focus = null; }
+    if (ui.focus) { var f = ui.focus.charAt(0) === '#' ? $(ui.focus.slice(1)) : document.querySelector(ui.focus); if (f) f.focus(); ui.focus = null; }
     if (ui.tourStep >= 0) positionTour();
   }
 
   /* ================= Event Delegation ================= */
   document.addEventListener('click', function (e) {
+    if (ui.settingsOpen && e.target && e.target.id === 'settingsModal') { closeSettingsModal(); return; }
     var el = e.target.closest('[data-act]');
     if (ui.menuId && !e.target.closest('.pri, .pri-menu')) {
       ui.menuId = null;
       var m = document.querySelector('.pri-menu'); if (m) m.remove();
       var pb = document.querySelector('.pri[aria-expanded="true"]'); if (pb) pb.setAttribute('aria-expanded', 'false');
+    }
+    if (ui.noteMenu && !e.target.closest('.pill, .refile')) {
+      ui.noteMenu = null;
+      renderNotesView();
     }
     if (!el) return;
     var a = el.dataset.act, id = el.dataset.id, c = el.dataset.c, idx = +el.dataset.idx;
@@ -3054,15 +3243,15 @@ function createBndrCoreEngine() {
       case 'pomo-vol': setPomoVol(el.dataset.v); break;
       case 'pomo-mute': togglePomoMute(); break;
       case 'pomo-jump': setView('queue'); break;
-      case 'settings-open': ui.settingsOpen = true; renderSettingsModal(); break;
-      case 'settings-close': ui.settingsOpen = false; renderSettingsModal(); break;
+      case 'settings-open': openSettingsModal(el); break;
+      case 'settings-close': closeSettingsModal(); break;
       case 'set-theme': setTheme(el.dataset.v); break;
       case 'set-accent': setAccent(el.dataset.v); break;
 
       case 'q-add': addTaskFromInput(); break;
       case 'q-del': deleteTask(id); break;
       case 'q-coll': if (el.dataset.k === 'b') state.meta.bOpen = !state.meta.bOpen; else state.meta.dOpen = !state.meta.dOpen; persistAll(['meta']); renderAll(true); break;
-      case 'q-clear-done': state.tasks = state.tasks.filter(function (t) { return !t.done; }); persistAll(['tasks']); renderAll(true); break;
+      case 'q-clear-done': var prevDoneTasks = state.tasks.slice(); state.tasks = state.tasks.filter(function (t) { return !t.done; }); persistAll(['tasks']); renderAll(true); showSnack('Cleared completed tasks.', { type: 'q-clear-done', prev: prevDoneTasks }); break;
       case 'q-clear-all':
         if (!ui.confirmClearAllQueue) {
           ui.confirmClearAllQueue = true; clearTimeout(ui.clearAllQueueT);
@@ -3093,9 +3282,14 @@ function createBndrCoreEngine() {
       case 'prev-cat':
         if (ui.preview && ui.preview.items[idx]) {
           var pvItem = ui.preview.items[idx];
-          if (c && pvItem.conf === 'uncertain' && pvItem.c === c) pvItem.userApprovedUncertain = true;
-          pvItem.c = c || null;
-          if (c) { pvItem.conf = 'strong'; pvItem.approveNew = false; }
+          if (c) {
+            if (pvItem.conf === 'uncertain' && pvItem.c === c) pvItem.userApprovedUncertain = true;
+            pvItem.c = c; pvItem.conf = 'strong'; pvItem.approveNew = false; pvItem.userPicked = true;
+          } else {
+            pvItem.c = null; pvItem.conf = 'none'; pvItem.userPicked = false; pvItem.userApprovedUncertain = false;
+            if (!pvItem.suggestedName) pvItem.suggestedName = E.suggestName(pvItem.t, state.cats);
+            if (state.cats.length >= state.meta.cap && !pvItem.recalcCat) pvItem.recalcCat = E.bestFitAtCap(pvItem.rawSeg || pvItem.t, state.cats, index, state.notesLearner);
+          }
           renderPreview();
         }
         break;
@@ -3133,7 +3327,7 @@ function createBndrCoreEngine() {
           var snap = { cats: clone(state.cats), cap: state.meta.cap, notes: Array.from(state.notes.values()), notesLearner: clone(state.notesLearner) };
           state.cats = []; state.meta.cap = E.HARD_CAP; state.notes.clear(); state.notesLearner = E.defaultNotesLearner();
           index.clear(); ui.filter = 'all'; ui.preview = null; ui.confirmClearAllNotes = false;
-          pruneUnusedDumps(); persistAll(['meta', 'categories', 'notes', 'learner']); renderAll(true);
+          ui.pendingPrune = true; persistAll(['meta', 'categories', 'notes', 'learner']); renderAll(true);
           showSnack('Cleared all notes and categories.', { type: 'n-clear-all', snap: snap });
         }
         break;
@@ -3191,10 +3385,23 @@ function createBndrCoreEngine() {
       if (e.key === 'ArrowRight') { nextTourStep(); return; }
       if (e.key === 'ArrowLeft') { prevTourStep(); return; }
     }
-    if (e.key === 'Escape' && ui.settingsOpen) { ui.settingsOpen = false; renderSettingsModal(); return; }
+    if (ui.settingsOpen) {
+      if (e.key === 'Escape') { closeSettingsModal(); return; }
+      if (e.key === 'Tab') {
+        var sm = $('settingsModal');
+        var focusables = sm ? Array.prototype.filter.call(sm.querySelectorAll('button,input,textarea,select,a,[tabindex]:not([tabindex="-1"])'), function (node) { return !node.disabled && node.offsetParent !== null; }) : [];
+        if (focusables.length) {
+          var firstF = focusables[0], lastF = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === firstF) { e.preventDefault(); lastF.focus(); }
+          else if (!e.shiftKey && document.activeElement === lastF) { e.preventDefault(); firstF.focus(); }
+        }
+        return;
+      }
+    }
     if (e.key === 'Escape') {
       if (ui.menuId) { ui.menuId = null; renderQueueView(); }
       if (ui.clarifyId) { ui.clarifyId = null; renderQueueView(); }
+      if (ui.noteMenu) { ui.noteMenu = null; renderNotesView(); }
       if (ui.editing) { ui.editing = null; renderNotesView(); }
     }
     if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('clarify-inp')) { e.preventDefault(); applyClarify(e.target.id.replace(/^cl_/, ''), e.target.value); }
@@ -3238,10 +3445,6 @@ function createBndrCoreEngine() {
   window.addEventListener('resize', function () { if (ui.tourStep >= 0) positionTour(); }, { passive: true });
   window.addEventListener('scroll', function () { if (ui.tourStep >= 0) positionTour(); }, { passive: true });
 
-  // Cross-browser pinch-zoom lock (iOS Safari + Android browsers + standalone PWA; preserves single-finger scroll)
-  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
-  document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
-  document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
   window.addEventListener('hashchange', function () { syncViewFromHash(); renderAll(true); });
   [$('brandMark'), $('brandBanner')].forEach(function (img) { if (img) img.addEventListener('error', function () { img.style.display = 'none'; }); });
 
@@ -3261,7 +3464,9 @@ function createBndrCoreEngine() {
       });
     }
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {}); });
+      var registerSw = function () { navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {}); };
+      if (document.readyState === 'complete') registerSw();
+      else window.addEventListener('load', registerSw);
     }
   }
 
@@ -3276,11 +3481,14 @@ function createBndrCoreEngine() {
     pomo: pomo, togglePomo: togglePomo, resetPomo: resetPomo, setPomoMode: setPomoMode, setPomoVol: setPomoVol, togglePomoMute: togglePomoMute, setTheme: setTheme, setAccent: setAccent
   };
 
+  setupPwa();
   syncViewFromHash();
   loadAllState().then(function () {
     syncViewFromHash();
     renderAll(true);
-    setupPwa();
+    if (!state.meta.tourDone && typeof requestAnimationFrame === 'function') {
+      setTimeout(function () { if (!state.meta.tourDone && ui.tourStep < 0) startTour(); }, 450);
+    }
   });
 })();
 </script>

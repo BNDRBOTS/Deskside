@@ -10,7 +10,7 @@ Static Progressive Web App (PWA) unifying **Focus Queue** and **Note Sorter** in
 | :--- | :--- |
 | `index.html` | Self-contained application (HTML, CSS, vanilla JS, `bndr_unified_v1` IndexedDB storage, inline Blob Web Worker, O(n) lexer/normalizer, inverted index, online learners, 3D interactive guide, file upload/export, SEO metadata, and PWA lifecycle hooks). |
 | `manifest.webmanifest` | Web App Manifest (`id: "./"`, `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `display_override: ["standalone", "minimal-ui"]`, BNDR icons). |
-| `sw.js` | Offline-first Service Worker (`CACHE_NAME = 'bndr-unified-pwa-v1'`, precaches `./`, `./index.html`, `./manifest.webmanifest`, network-first navigation with cached fallback, stale-while-revalidate static assets). |
+| `sw.js` | Offline-first Service Worker (`CACHE_NAME = 'deskside-bndr-pwa-v4'`, precaches `./`, `./index.html`, `./manifest.webmanifest`, network-first navigation with OK-only caching and cached fallback, stale-while-revalidate static assets with `waitUntil`). |
 | `README.md` | Source-faithful technical documentation and deployment instructions. |
 
 ## Architecture & Behavior
@@ -39,7 +39,8 @@ Static Progressive Web App (PWA) unifying **Focus Queue** and **Note Sorter** in
 - **Structured Data Downloads & Restore:** **Download HTML** exports a complete, self-contained visual snapshot of all active/completed tasks, categorized notes, keywords, and original dumps; **Download JSON** exports a lossless `bndr-unified` backup. **Restore…** accepts pasted JSON or uploaded `.json` files across `bndr-unified`, `bndr-note-sorter`, `note-sorter`, and `bndr-focus-queue` formats.
 - **Studio Pomodoro Timer:** Slim horizontal focus bar above the Queue with 25-minute Focus / 5-minute Break modes, etched micro-tick progress ruler, 5-bar stepped acoustic volume control, soft synthesized Web Audio harmonic chime, and a live header countdown pill when working in Notes.
 - **Interactive 3D Guide & Contact:** Click **Guide** in the footer for an 8-step spotlight walkthrough across both views (with keyboard navigation and **Skip**). **Contact developer** opens a direct email to `bndrlabs@gmail.com`.
-- **Mobile-First PWA Ergonomics:** Locked viewport scale with `touch-action: manipulation`, safe-area insets, `16px` touch input floor, and `44px` tap targets.
+- **Settings Modal:** Theme mode (`Light (Papyrus)`, `Dark`, `System`), accent palette (`Sage`, `Plum`, `Rose`, `Slate`), quick data export actions (`Download HTML`, `Download JSON`, `Copy JSON` with inline fallback), and walkthrough replay.
+- **Mobile-First PWA Ergonomics:** WCAG-compliant zoomable viewport with `touch-action: manipulation`, safe-area insets, `16px` touch input floor, and `44px` coarse-pointer tap targets.
 
 ## Hosting on GitHub Pages
 
