@@ -1,46 +1,50 @@
 # Deskside™ — BNDR
 
-A calm, offline-first workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—stored privately and locally on your device for fast daily clarity.
+A calm, offline-first workspace that turns messy notes, links, and dumps into tidy categories and a focused 3-or-5-task queue—kept privately on your device with explicit opt-in local storage.
 
-Static Progressive Web App (PWA) unifying **Focus Queue** and **Note Sorter** in a single shell deployable directly from a public GitHub Pages repository root.
+Static Progressive Web App (PWA) unifying **Focus Queue** and **Note Sorter** in a single zero-dependency shell deployable directly from a GitHub Pages repository root.
 
 ## Files
 
 | File | Purpose |
 | :--- | :--- |
-| `index.html` | Self-contained application (HTML, CSS, vanilla JS, `bndr_unified_v1` IndexedDB storage, inline Blob Web Worker, O(n) lexer/normalizer, inverted index, online learners, 3D interactive guide, file upload/export, SEO metadata, and PWA lifecycle hooks). |
-| `manifest.webmanifest` | Web App Manifest (`id: "./"`, `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `display_override: ["standalone", "minimal-ui"]`, BNDR icons). |
-| `sw.js` | Offline-first Service Worker (`CACHE_NAME = 'deskside-bndr-pwa-v4'`, precaches `./`, `./index.html`, `./manifest.webmanifest`, network-first navigation with OK-only caching and cached fallback, stale-while-revalidate static assets with `waitUntil`). |
+| `index.html` | Self-contained application (HTML, tokenized CSS, vanilla JS, opt-in `bndr_unified_v1` IndexedDB + `localStorage` fallback, inline Blob Web Worker, O(n) lexer/normalizer, inverted index, online learners, 3D interactive guide, file upload/export, SEO metadata, and PWA lifecycle hooks). |
+| `manifest.webmanifest` | Web App Manifest (`id: "./"`, `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `display_override: ["standalone", "minimal-ui"]`, Papyrus `#f6f4f1` theme/background colors, BNDR icons). |
+| `sw.js` | Offline-first Service Worker (`CACHE_NAME = 'deskside-bndr-pwa-v8'`, precaches `./`, `./index.html`, `./manifest.webmanifest`, network-first navigation with OK-only caching and offline fallback, stale-while-revalidate static assets with `waitUntil`). |
 | `README.md` | Source-faithful technical documentation and deployment instructions. |
 
 ## Architecture & Behavior
 
-### 1. Local Storage & Full-Length Inputs
-- **IndexedDB (`bndr_unified_v1`):** Asynchronous local storage across 6 object stores (`meta`, `tasks`, `notes`, `categories`, `dumps`, `learner`), calling `navigator.storage.persist()` on boot and falling back to `localStorage` (`bndr_unified_v1_fallback`) when IndexedDB is unavailable.
-- **One-Time Legacy Migration:** On initial boot with an empty database (`!meta.migrated`), imports existing records from legacy `localStorage` keys (`bndr_focus_queue_v1`, `fq3`, `bndr_note_sorter_v1`, `ns1`) while keeping legacy keys intact.
-- **On-Demand Raw Dumps:** Original raw source dumps live exclusively in the `dumps` store keyed by `rawId`, load into memory on demand when clicking **Original** or exporting backups, and prune automatically when referencing notes are removed.
-- **Graceful Quota Handling:** Catches `QuotaExceededError` on storage writes and displays an in-app snack notification.
-- **Full-Length Content:** Task and note bodies store 100% of characters untouched (short metadata fields remain bounded at `id <= 40`, category `name <= 40`, and keyword entries `<= 40` chars / up to `120` per category). Items over 600 characters fold cleanly with **Show more / Show less**.
+### 1. Opt-In Local Storage, Zero-Storage Mode & Data Safety
+- **Opt-In Consent First (`#consentModal`):** On a fresh profile with no prior consent (`bndr_deskside_save_v1` absent), Deskside™ presents a plain-language storage choice (**Yes, Save (Recommended)** vs. **No Thanks**) before writing a single byte to device storage and before starting the walkthrough.
+- **Strict Session-Only Mode ("No Thanks"):** Hard-gates `persistAll()`, `idbPutDump()`, and `pruneUnusedDumps()` so zero keys are written to `localStorage` or `IndexedDB`, and keeps the header `#syncStatus` indicator unlit (`Not saving`). Switching from saving ON to **Don't save (session only)** in Settings purges all local `IndexedDB` and `localStorage` records after confirmation.
+- **IndexedDB Primary + Automatic Fallback ("Yes, Save"):** Stores data asynchronously across 6 object stores (`meta`, `tasks`, `notes`, `categories`, `dumps`, `learner`) in `bndr_unified_v1`, requests persistent storage via `navigator.storage.persist()`, and falls back automatically to `localStorage` (`bndr_unified_v1_fallback`) if IndexedDB is unavailable.
+- **Zero Silent Save Failures:** If both IndexedDB and `localStorage` fail (e.g. `QuotaExceededError`), `#syncStatus` switches immediately to `data-sync="error"` (`Storage full` / `Save failed`) and `#snackBar` surfaces an actionable **Export backup** button.
+- **Clear Data & Keep Saving:** Settings includes a dedicated **Clear data & keep saving** action that wipes all tasks, notes, categories, and dumps while keeping local persistence active.
+- **Universal Confirmation Modal (`#confirmModal`):** Every destructive or reset action (deleting a task/note/category, clearing completed or all tasks/notes, resetting the Pomodoro timer, restoring a backup, clearing data while keeping saving, or disabling local storage) requires confirmation through the same token-matched dialog before mutating state.
+- **On-Demand Raw Dumps & Full-Length Inputs:** Original raw dumps live in the `dumps` store keyed by `rawId`, load on demand for **Original** view or backup exports, and prune when unreferenced. Task and note bodies preserve 100% of characters untouched (folding cleanly above 600 characters with **Show more / Show less**).
 
-### 2. High-Throughput Ingestion, O(n) Lexer, Blob Worker & Inverted Index
-- **Single-Pass State-Machine Lexer (`segmentDump` / `isomorphicNormalize`):** Strips UTF-8 BOM, normalizes line endings, and parses string-escape-aware JSON objects/arrays, NDJSON/JSONL records, YAML frontmatter, RFC-4180 CSV/TSV blocks, nested fenced code blocks (`` ``` `` / `~~~`), Markdown headings bound forward to their body, Markdown tables, lists, blockquotes, and multi-turn transcripts.
-- **Multiset Isomorphism Guard (`verifyIsomorphism`):** Verifies alphanumeric token frequencies via `Map<token, count>` and retains raw text whenever a frequency deficit is detected.
+### 2. Hardened O(n) Ingestion, Lexer, Blob Worker & Inverted Index
+- **Single-Pass State-Machine Lexer (`segmentDump` / `isomorphicNormalize`):** Strips UTF-8 BOM (`\uFEFF`), null bytes (`\u0000`), and ECMA-48 ANSI CSI escape sequences; normalizes line endings; and parses:
+  - String-escape-aware JSON objects/arrays (with depth-32 recursion guard) and NDJSON/JSONL streams.
+  - RFC-4180 CSV, TSV, and semicolon-delimited blocks—including multi-line quoted cells, escaped `""` quotes, literal mid-cell inch marks (e.g. `24" IPS`), and trimmed trailing empty TSV columns.
+  - GFM Markdown tables (1-dash, 2-dash, and colon-aligned separators) with backslash-escaped `\|` and backtick-enclosed `` `a | b` `` pipes preserved cleanly.
+  - Nested fenced code blocks (`` ``` `` / `~~~`), YAML frontmatter, balanced-parenthesis Markdown links, task lists (`[x]` / `[ ]`), headings, blockquotes, and multi-turn transcripts (role labels, named speakers, `[HH:MM:SS]` timestamps, and SRT/WebVTT cues).
+- **Unicode Multiset Isomorphism Guard (`verifyIsomorphism`):** Verifies Unicode alphanumeric token frequencies (`/[\p{L}\p{N}]+/gu`) via `Map<token, count>` across Latin and non-Latin scripts, falling back to raw text if any token deficit is detected.
+- **ReDoS & Prototype-Pollution Hardening:** All hoisted regexes are linear-time bounded; custom category regexes reject nested quantifiers via `compileSafeRegex()`; learner dictionaries guard against `__proto__`, `constructor`, and `prototype` collisions via `isSafeKey()` and `Object.prototype.hasOwnProperty.call`.
 - **Inline Blob Web Worker:** Offloads Note Sorter preview segmentation, normalization, and scoring when input exceeds 8 KB (`8192` chars) or stored notes exceed `50`, with automatic main-thread fallback.
-- **Incremental Inverted Token Index (`createInvertedIndex`) & Cached Models:** Maintains `token -> Map<catId, tf>`, category document frequency (`tokenDf`), document counts/lengths, and structural `formatTags` incrementally on note add/edit/refile/delete, paired with signature-cached compiled category models.
+- **Incremental Inverted Token Index (`createInvertedIndex`) & Cached Models:** Maintains `token -> Map<catId, tf>`, category document frequency (`tokenDf`), document counts/lengths, and structural `formatTags` incrementally on note mutations, paired with signature-cached compiled category models.
 
 ### 3. Client-Side Online Learning
 - **Note Sorter (`notesLearner`):** Combines online Multinomial Naive Bayes (Laplace-smoothed log-likelihood lift + class priors), BM25-weighted TF-IDF centroids via the inverted index, positional heading/keyword hits, dynamic structural format signatures, evidence breadth, signal density, and total-mass dominance. Updates deterministically on manual refiles, **Confirm** approvals on `Uncertain match` notes, manual category creation, and preview merges (`mergeBoundaries`).
-- **Focus Queue (`queueLearner`):** Online bounded L2-regularized perceptron/delta rule (`LR = 0.15`, weights clamped to `[0.2, 6.0]`) over `[survival, structural, maintenance, discretionary, timeAnchor, deferral]` plus a term-to-tier/signal bias table. Updates on explicit tier overrides or `Urgent`/`Important` toggles, keeping isolated signal words neutral and prompting clarification for bare 1–2 word inputs.
+- **Focus Queue (`queueLearner`):** Online bounded L2-regularized perceptron/delta rule (`LR = 0.15`, weights clamped to `[0.2, 6.0]`) over `[survival, structural, maintenance, discretionary, timeAnchor, deferral]` plus a guarded term-to-tier/signal bias table. Keeps isolated urgency buzzwords neutral and prompts clarification for bare 1–2 word inputs.
 
-### 4. Unified Shell, File Upload, Visual Export & Interactive Guide
-- **Single-Column View Switch:** Header `.vt` switch (`Queue | Notes`, synced via `#queue` / `#notes` URL hash) pairs with Queue's `3 | 5` toggle and Notes' **Categories** panel.
-- **Bidirectional Handoff:** `→ Queue` on previewed notes, saved notes, and individual bullet lines spawns scored tasks linked via `sourceNoteId` (**Source note** jump pill); `→ Notes` inside task menus and completed rows routes tasks straight into Note Sorter preview.
-- **Upload Files as Notes:** Click **Upload file** or drag and drop `.txt`, `.md`, `.json`, `.jsonl`, `.csv`, `.tsv`, `.log`, `.yaml`, `.xml`, or `.html` files directly into Note Sorter preview.
-- **Structured Data Downloads & Restore:** **Download HTML** exports a complete, self-contained visual snapshot of all active/completed tasks, categorized notes, keywords, and original dumps; **Download JSON** exports a lossless `bndr-unified` backup. **Restore…** accepts pasted JSON or uploaded `.json` files across `bndr-unified`, `bndr-note-sorter`, `note-sorter`, and `bndr-focus-queue` formats.
-- **Studio Pomodoro Timer:** Slim horizontal focus bar above the Queue with 25-minute Focus / 5-minute Break modes, etched micro-tick progress ruler, 5-bar stepped acoustic volume control, soft synthesized Web Audio harmonic chime, and a live header countdown pill when working in Notes.
-- **Interactive 3D Guide & Contact:** Click **Guide** in the footer for an 8-step spotlight walkthrough across both views (with keyboard navigation and **Skip**). **Contact developer** opens a direct email to `bndrlabs@gmail.com`.
-- **Settings Modal:** Theme mode (`Light (Papyrus)`, `Dark`, `System`), accent palette (`Sage`, `Plum`, `Rose`, `Slate`), quick data export actions (`Download HTML`, `Download JSON`, `Copy JSON` with inline fallback), and walkthrough replay.
-- **Mobile-First PWA Ergonomics:** WCAG-compliant zoomable viewport with `touch-action: manipulation`, safe-area insets, `16px` touch input floor, and `44px` coarse-pointer tap targets.
+### 4. Unified Shell, Always-On Exports, Visual System & Mobile Ergonomics
+- **Single-Column View Switch & Bidirectional Handoff:** Header `.vt` switch (`Queue | Notes`, synced via `#queue` / `#notes` hash) pairs with Queue's `3 | 5` toggle and Notes' **Categories** panel. `→ Queue` spawns scored tasks linked via `sourceNoteId`; `→ Notes` routes tasks into Note Sorter preview.
+- **File Upload & Always-On Structured Exports:** Upload or drag-and-drop `.txt`, `.md`, `.markdown`, `.json`, `.jsonl`, `.ndjson`, `.csv`, `.tsv`, `.log`, `.yaml`, `.yml`, `.xml`, or `.html` files (up to 5 MB each). **Download HTML**, **Download JSON**, and **Copy JSON** work anytime regardless of local storage opt-in status. **Restore…** accepts pasted JSON or uploaded `.json` files across `bndr-unified`, `bndr-note-sorter`, `note-sorter`, and `bndr-focus-queue` formats.
+- **Studio Pomodoro Timer & 3D Guide:** Slim focus bar above Queue (25m Focus / 5m Break, etched progress ruler, 5-bar stepped Web Audio chime, live header countdown pill in Notes) plus an 8-step interactive spotlight walkthrough (**Guide** in the footer) and direct developer contact link.
+- **Globalized Neon & Papyrus Token System:** 100% CSS-variable tokenized colors, shadows, and fonts across `Light (Papyrus)`, `Dark`, and `System` modes and all 4 accents (`Blue` `#00F0FF`, `Purple` `#9D00FF`, `Lime` `#CCFF00`, `Slate`), with automatic Papyrus contrast (`--on-accent: #0a0a0a` on bright neon), accent-matched `#syncStatus` indicator dot, and accent-synced scrollbars (`scrollbar-color` + `::-webkit-scrollbar-thumb`).
+- **Mobile-First PWA Ergonomics:** Pinch-zoom locked viewport (`maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover`) reinforced by `touch-action: pan-x pan-y` and multi-touch/gesture/ctrl+wheel guards, `env(safe-area-inset-*)` padding, `100dvh` sizing, `16px` touch input floor across all `input,select,textarea` elements to prevent iOS Safari auto-zoom, and `44px` coarse-pointer tap targets.
 
 ## Hosting on GitHub Pages
 

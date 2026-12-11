@@ -1,5 +1,5 @@
 /* BNDR Unified Offline-First Service Worker */
-const CACHE_NAME = 'deskside-bndr-pwa-v4';
+const CACHE_NAME = 'deskside-bndr-pwa-v8';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
