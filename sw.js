@@ -1,5 +1,5 @@
 /* BNDR Unified Offline-First Service Worker */
-const CACHE_NAME = 'deskside-bndr-pwa-v4';
+const CACHE_NAME = 'bndr-unified-pwa-v1';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -27,10 +27,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch(() => {}));
-          }
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch(() => {});
           return res;
         })
         .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
@@ -47,9 +45,8 @@ self.addEventListener('fetch', (event) => {
             caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
           }
           return res;
-        }).catch(() => cached || Response.error());
-        if (cached) { event.waitUntil(net); return cached; }
-        return net;
+        }).catch(() => cached);
+        return cached || net;
       })
     );
     return;
@@ -64,9 +61,8 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
-      }).catch(() => cached || Response.error());
-      if (cached) { event.waitUntil(net); return cached; }
-      return net;
+      }).catch(() => cached);
+      return cached || net;
     })
   );
 });
